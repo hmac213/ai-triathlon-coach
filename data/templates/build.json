@@ -1,0 +1,30 @@
+{
+  "id": "build",
+  "name": "Build",
+  "purpose": "build",
+  "intensityDistribution": "pyramidal",
+  "loadShape": "ramp",
+  "weekPattern": [
+    "load",
+    "load",
+    "down"
+  ],
+  "keySessions": [
+    "Sweet-spot ride",
+    "Threshold run",
+    "Long ride with race-pace blocks"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "sweet_spot",
+      "count": 1
+    },
+    {
+      "sport": "run",
+      "kind": "threshold",
+      "count": 1
+    }
+  ],
+  "reasoning": "Raise sustainable power and pace toward race demands. Two-on, one-down keeps quality high for an athlete with a history of overuse injuries when ramping."
+}

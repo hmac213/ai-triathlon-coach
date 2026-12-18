@@ -1,0 +1,26 @@
+{
+  "id": 4,
+  "name": "Change emphasis mid-plan",
+  "today": "2027-02-01",
+  "setup": [
+    1,
+    "build"
+  ],
+  "request": "Bike muscular strength is my limiter. Hammer it for the next 6 weeks.",
+  "expect": "Low-cadence work added across the range, including across a block boundary; weekly TSS stays within rules.",
+  "offlineInterpretation": {
+    "reply": "Two low-cadence sessions per week for six weeks, replacing easy rides rather than adding to them. They run at moderate power, so they build leg strength without stacking more hard days next to your VO2 sessions, and they carry on across the end of the VO2 block into the build.",
+    "operations": [
+      {
+        "op": "add_emphasis",
+        "start": "2027-02-01",
+        "end": "2027-03-14",
+        "sport": "bike",
+        "kind": "low_cadence",
+        "focus": "Bike muscular strength: low cadence, high torque",
+        "sessionsPerWeek": 2,
+        "rationale": "The stated limiter is leg strength on the bike; convert easy rides to low-cadence work for six weeks."
+      }
+    ]
+  }
+}

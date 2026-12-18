@@ -1,0 +1,105 @@
+{
+  "id": 7,
+  "name": "Ask the coach to choose",
+  "today": "2026-12-28",
+  "setup": [],
+  "request": "Front-loaded or even VO2 block for me? Long or short intervals?",
+  "expect": "A recommendation with reasons tied to the profile (bike limiter, recent FTP gains), not a generic answer.",
+  "offlineInterpretation": {
+    "reply": "Front-loaded, and mostly on the bike. Your bike is the limiter and the newest sport: FTP went 204 W to 227 W to about 240 W since September, so it is still responding fast and a concentrated week of bike VO2 will get more out of it than spreading sessions thin. The bike also absorbs dense intensity without the impact that caused both hip injuries, so keep run VO2 to one session a week and never front-load it. For intervals: start short. You say your legs give out before your lungs, and 30/30s hold heart rate near max with far less muscular strain than 5-minute efforts. Move to 4 x 4-5 min in weeks 4-6 once the legs can carry it. I have drafted that block; accept it to build it.",
+    "operations": [
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "The recommended structure, ready to build on accept.",
+        "block": {
+          "name": "VO2 block",
+          "start": "2027-01-04",
+          "end": "2027-02-14",
+          "purpose": "vo2",
+          "templateId": "vo2_front_loaded",
+          "weekPattern": [
+            "test",
+            "load",
+            "down",
+            "load",
+            "load",
+            "load"
+          ],
+          "weekKeySessions": [
+            [
+              {
+                "sport": "bike",
+                "kind": "test",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "test",
+                "count": 1
+              },
+              {
+                "sport": "swim",
+                "kind": "test",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 4,
+                "libraryId": "bike_vo2_30_30",
+                "note": "Short intervals first: legs are the limiter"
+              }
+            ],
+            [
+              {
+                "sport": "run",
+                "kind": "vo2_touch",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ]
+          ],
+          "rationale": "Front-loaded bike VO2 with short intervals first, because bike muscular strength is the limiter and FTP is still rising quickly."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,510 @@
+[
+  {
+    "id": "run_easy",
+    "sport": "run",
+    "kind": "endurance",
+    "title": "Easy run",
+    "purpose": "Aerobic volume and running frequency.",
+    "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 76,
+          "high": 84
+        },
+        "durationSec": 2700,
+        "note": "Easy"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_easy_strides",
+    "sport": "run",
+    "kind": "endurance",
+    "title": "Easy run with strides",
+    "purpose": "Aerobic volume plus a touch of leg speed.",
+    "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 76,
+          "high": 84
+        },
+        "durationSec": 2220,
+        "note": "Easy"
+      },
+      {
+        "kind": "repeat",
+        "times": 6,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 110,
+              "high": 120
+            },
+            "durationSec": 20,
+            "note": "Stride"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 60,
+              "high": 72
+            },
+            "durationSec": 70,
+            "note": "Walk or jog"
+          }
+        ]
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_recovery",
+    "sport": "run",
+    "kind": "recovery",
+    "title": "Recovery jog",
+    "purpose": "Loosen up without adding fatigue.",
+    "description": "Very easy jog on soft ground if possible. Slower than you think.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 68,
+          "high": 76
+        },
+        "durationSec": 1800,
+        "note": "Very easy"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_long",
+    "sport": "run",
+    "kind": "long",
+    "title": "Long run",
+    "purpose": "Durability for the back half of the run leg.",
+    "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 72,
+          "high": 80
+        },
+        "durationSec": 600,
+        "note": "Ease in"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 78,
+          "high": 85
+        },
+        "durationSec": 4500,
+        "note": "Steady"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 78
+        },
+        "durationSec": 300,
+        "note": "Ease out"
+      }
+    ],
+    "flexStep": 1
+  },
+  {
+    "id": "run_vo2_5x3",
+    "sport": "run",
+    "kind": "vo2",
+    "title": "VO2 run: 5 x 3 min",
+    "purpose": "Raise the aerobic ceiling that is holding back your running.",
+    "description": "Five 3-minute efforts at roughly 5K pace with 2:30 jog recoveries. Even pacing: the last rep should match the first. On a flat stretch or track, not the hill from home.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up, then 4 strides"
+      },
+      {
+        "kind": "repeat",
+        "times": 5,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 105,
+              "high": 110
+            },
+            "durationSec": 180,
+            "note": "5K effort"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 60,
+              "high": 72
+            },
+            "durationSec": 150,
+            "note": "Jog"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 720,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_vo2_6x800",
+    "sport": "run",
+    "kind": "vo2",
+    "title": "VO2 run: 6 x 800 m",
+    "purpose": "VO2 stimulus measured by distance on the track.",
+    "description": "Six 800 m repeats at 5K pace or slightly faster with 400 m jog recoveries. Run them by pace, not feel. Stop if form breaks down: the hip history says quality over quantity.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up, then 4 strides"
+      },
+      {
+        "kind": "repeat",
+        "times": 6,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 106,
+              "high": 110
+            },
+            "distanceM": 800,
+            "note": "5K pace"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 60,
+              "high": 70
+            },
+            "distanceM": 400,
+            "note": "Jog"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_vo2_touch",
+    "sport": "run",
+    "kind": "vo2_touch",
+    "title": "VO2 touch: 4 x 2 min",
+    "purpose": "Keep VO2 fitness alive in a down week at low cost.",
+    "description": "A short reminder session: four 2-minute efforts at 5K pace with equal jog. Enough to keep the stimulus without digging a hole in a recovery week.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 105,
+              "high": 110
+            },
+            "durationSec": 120,
+            "note": "5K effort"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 60,
+              "high": 72
+            },
+            "durationSec": 120,
+            "note": "Jog"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_threshold_3x10",
+    "sport": "run",
+    "kind": "threshold",
+    "title": "Threshold run: 3 x 10 min",
+    "purpose": "Lift the pace you can hold for an hour.",
+    "description": "Three 10-minute efforts at threshold pace with 2-minute jogs. Controlled discomfort: you could say a short sentence. HR should settle near 180.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 98,
+              "high": 102
+            },
+            "durationSec": 600,
+            "note": "Threshold"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 60,
+              "high": 72
+            },
+            "durationSec": 120,
+            "note": "Jog"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_tempo_20",
+    "sport": "run",
+    "kind": "tempo",
+    "title": "Tempo run: 20 min",
+    "purpose": "Sustained running just under threshold.",
+    "description": "Twenty continuous minutes at about marathon effort, well under threshold. Smooth and rhythmic; finish feeling you could have run five more.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 89,
+          "high": 93
+        },
+        "durationSec": 1200,
+        "note": "Tempo"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_5k_tt",
+    "sport": "run",
+    "kind": "test",
+    "title": "5K time trial",
+    "purpose": "Benchmark run fitness and set threshold pace.",
+    "description": "All-out 5K on a flat course or track. Even splits; start no faster than goal pace. The result recalibrates threshold pace and shows whether the VO2 work is paying off.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up, then 4 strides"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 104,
+          "high": 109
+        },
+        "distanceM": 5000,
+        "note": "5K time trial"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 68,
+          "high": 78
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "run_race_pace_2x15",
+    "sport": "run",
+    "kind": "race_specific",
+    "title": "Half-marathon pace: 2 x 15 min",
+    "purpose": "Lock in goal race rhythm.",
+    "description": "Two 15-minute blocks at goal half-marathon pace with 3 minutes easy. Practice race-day fueling and relaxed shoulders.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 74,
+          "high": 84
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 2,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 91,
+              "high": 95
+            },
+            "durationSec": 900,
+            "note": "Race pace"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_threshold_pace",
+              "low": 65,
+              "high": 75
+            },
+            "durationSec": 180,
+            "note": "Jog"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_threshold_pace",
+          "low": 70,
+          "high": 80
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  }
+]

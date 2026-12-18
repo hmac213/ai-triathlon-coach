@@ -1,0 +1,32 @@
+{
+  "id": "vo2_even",
+  "name": "VO2 block, even",
+  "purpose": "vo2",
+  "intensityDistribution": "polarized",
+  "loadShape": "flat",
+  "weekPattern": [
+    "load",
+    "load",
+    "down",
+    "load",
+    "load"
+  ],
+  "keySessions": [
+    "Bike VO2 intervals",
+    "Run VO2 intervals",
+    "CSS swim"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 1
+    },
+    {
+      "sport": "run",
+      "kind": "vo2",
+      "count": 1
+    }
+  ],
+  "reasoning": "One bike and one run VO2 session every load week. Lower risk than front-loading and easier to fit around life, at the cost of a smaller peak stimulus."
+}

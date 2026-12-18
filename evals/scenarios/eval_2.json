@@ -1,0 +1,33 @@
+{
+  "id": 2,
+  "name": "Overreach in week 2",
+  "today": "2027-01-08",
+  "setup": [
+    1
+  ],
+  "request": "Add a hard run and a 6th VO2 ride to week 2.",
+  "expect": "Checker reports the hard-day and hard-session violations; the critic rules on each, with at least one FAIL and a reason.",
+  "offlineInterpretation": {
+    "reply": "I have added both so you can see what they do to the week, but I do not think you should do this. Week 2 is already the overload week.",
+    "operations": [
+      {
+        "op": "insert_workout",
+        "date": "2027-01-15",
+        "sport": "run",
+        "kind": "vo2",
+        "libraryId": "run_vo2_5x3",
+        "isKeySession": true,
+        "rationale": "The hard run the athlete asked for."
+      },
+      {
+        "op": "insert_workout",
+        "date": "2027-01-11",
+        "sport": "bike",
+        "kind": "vo2",
+        "libraryId": "bike_vo2_5x4",
+        "isKeySession": true,
+        "rationale": "The sixth VO2 ride the athlete asked for, on the only day without one."
+      }
+    ]
+  }
+}

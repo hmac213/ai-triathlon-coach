@@ -1,0 +1,6452 @@
+{
+ "blocks": [
+  {
+   "id": "b_af611844",
+   "name": "VO2 block",
+   "start": "2027-01-04",
+   "end": "2027-02-14",
+   "purpose": "vo2",
+   "sportEmphasis": {
+    "swim": 0.1481,
+    "bike": 0.4444,
+    "run": 0.3259,
+    "strength": 0.0815
+   },
+   "intensityDistribution": "polarized",
+   "loadShape": "front_loaded",
+   "weekPattern": [
+    "test",
+    "load",
+    "down",
+    "load",
+    "load",
+    "load"
+   ],
+   "keySessions": [
+    "Bike VO2 intervals",
+    "Run VO2 intervals",
+    "CSS swim"
+   ],
+   "templateId": "vo2_front_loaded",
+   "rationale": "Raise the aerobic ceiling: a concentrated bike VO2 week while fresh, a down week to absorb it, then one bike and one run VO2 session per week into Ventura.",
+   "keySessionSpecs": [
+    {
+     "sport": "bike",
+     "kind": "vo2",
+     "count": 1,
+     "libraryId": null,
+     "durationMin": null,
+     "note": ""
+    },
+    {
+     "sport": "run",
+     "kind": "vo2",
+     "count": 1,
+     "libraryId": null,
+     "durationMin": null,
+     "note": ""
+    }
+   ],
+   "weekKeySessions": [
+    [
+     {
+      "sport": "bike",
+      "kind": "test",
+      "count": 1,
+      "libraryId": "bike_ftp_test",
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "run",
+      "kind": "test",
+      "count": 1,
+      "libraryId": "run_5k_tt",
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "swim",
+      "kind": "test",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "bike",
+      "kind": "long",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": 120,
+      "note": "Keep the 2 h long ride"
+     },
+     {
+      "sport": "run",
+      "kind": "long",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": 90,
+      "note": "Keep the 90 min long run"
+     }
+    ],
+    [
+     {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 5,
+      "libraryId": null,
+      "durationMin": null,
+      "note": "Front-loaded bike VO2"
+     }
+    ],
+    [
+     {
+      "sport": "run",
+      "kind": "vo2_touch",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": "A touch of run VO2"
+     }
+    ],
+    [
+     {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "run",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     }
+    ],
+    [
+     {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "run",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     }
+    ],
+    [
+     {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     },
+     {
+      "sport": "run",
+      "kind": "vo2",
+      "count": 1,
+      "libraryId": null,
+      "durationMin": null,
+      "note": ""
+     }
+    ]
+   ]
+  }
+ ],
+ "workouts": [
+  {
+   "id": "w_12cd2597",
+   "date": "2027-01-04",
+   "sport": "swim",
+   "title": "Technique swim",
+   "purpose": "Fix the stroke: hips up, even catch.",
+   "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 350.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy swim, focus on hips"
+    },
+    {
+     "kind": "repeat",
+     "times": 8,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 75.0,
+        "high": 85.0
+       },
+       "cadenceRpm": null,
+       "note": "Drill / swim by 25"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 86.0,
+        "high": 92.0
+       },
+       "cadenceRpm": null,
+       "note": "Smooth, hold form"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 35,
+   "estTss": 25.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_technique",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0f08a2e3",
+   "date": "2027-01-05",
+   "sport": "bike",
+   "title": "FTP test: 20 min",
+   "purpose": "Measure bike threshold to set every power target.",
+   "description": "Standard 20-minute test. After the warm-up and a 5-minute blow-out, ride the best even effort you can hold for 20 minutes. FTP is 95% of the average. One number matters less than the trend, so pace it the same way each time.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 60,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 100.0,
+        "high": 110.0
+       },
+       "cadenceRpm": null,
+       "note": "Opener"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 60,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 105.0,
+      "high": 112.0
+     },
+     "cadenceRpm": null,
+     "note": "Blow-out effort"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 100.0,
+      "high": 108.0
+     },
+     "cadenceRpm": null,
+     "note": "Test: best even 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 660,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 65,
+   "estTss": 62.5,
+   "blockId": "b_af611844",
+   "kind": "test",
+   "intensity": "hard",
+   "libraryId": "bike_ftp_test",
+   "flexStep": 5
+  },
+  {
+   "id": "w_90fb3aaf",
+   "date": "2027-01-05",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2460,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 50,
+   "estTss": 52.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_31496644",
+   "date": "2027-01-05",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_08620af1",
+   "date": "2027-01-06",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 65,
+   "estTss": 37.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_fb487eb6",
+   "date": "2027-01-06",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 3000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 50,
+   "estTss": 53.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_2c901b4a",
+   "date": "2027-01-06",
+   "sport": "swim",
+   "title": "Open-water skills",
+   "purpose": "Sighting and continuous swimming for race day.",
+   "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 300.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 94.0
+       },
+       "cadenceRpm": null,
+       "note": "Continuous, sight every 6-8 strokes"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 100.0,
+        "high": 108.0
+       },
+       "cadenceRpm": null,
+       "note": "Deep-water start, fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 36,
+   "estTss": 33.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_open_water_skills",
+   "flexStep": 0
+  },
+  {
+   "id": "w_a7220d9d",
+   "date": "2027-01-07",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 65,
+   "estTss": 37.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_b97acb5c",
+   "date": "2027-01-07",
+   "sport": "run",
+   "title": "5K time trial",
+   "purpose": "Benchmark run fitness and set threshold pace.",
+   "description": "All-out 5K on a flat course or track. Even splits; start no faster than goal pace. The result recalibrates threshold pace and shows whether the VO2 work is paying off.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 74.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, then 4 strides"
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 5000.0,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 104.0,
+      "high": 109.0
+     },
+     "cadenceRpm": null,
+     "note": "5K time trial"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 68.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 47,
+   "estTss": 65.0,
+   "blockId": "b_af611844",
+   "kind": "test",
+   "intensity": "hard",
+   "libraryId": "run_5k_tt",
+   "flexStep": 0
+  },
+  {
+   "id": "w_9b13459c",
+   "date": "2027-01-07",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_854fa1f2",
+   "date": "2027-01-08",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 65,
+   "estTss": 37.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_99e44b14",
+   "date": "2027-01-08",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2460,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 50,
+   "estTss": 52.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_99c3c4f3",
+   "date": "2027-01-09",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 5700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 120,
+   "estTss": 78.1,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_9545a54d",
+   "date": "2027-01-09",
+   "sport": "swim",
+   "title": "CSS test: 400 + 200",
+   "purpose": "Measure critical swim speed to set swim paces.",
+   "description": "Swim a 400 time trial, rest 5 minutes, then a 200 time trial. CSS pace per 100 is (T400 - T200) / 2. Pace the 400 evenly: going out too fast is the usual mistake.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 95.0,
+        "high": 102.0
+       },
+       "cadenceRpm": null,
+       "note": "Build to fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 101.0,
+      "high": 106.0
+     },
+     "cadenceRpm": null,
+     "note": "400 time trial"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 0.0,
+      "high": 0.0
+     },
+     "cadenceRpm": null,
+     "note": "Rest"
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 104.0,
+      "high": 110.0
+     },
+     "cadenceRpm": null,
+     "note": "200 time trial"
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 300.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 41,
+   "estTss": 32.8,
+   "blockId": "b_af611844",
+   "kind": "test",
+   "intensity": "hard",
+   "libraryId": "swim_css_test",
+   "flexStep": 0
+  },
+  {
+   "id": "w_3ee3d076",
+   "date": "2027-01-10",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4500,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 90,
+   "estTss": 97.1,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_3504f396",
+   "date": "2027-01-10",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 38,
+   "estTss": 38.8,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_80cb4204",
+   "date": "2027-01-11",
+   "sport": "swim",
+   "title": "Open-water skills",
+   "purpose": "Sighting and continuous swimming for race day.",
+   "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 300.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 94.0
+       },
+       "cadenceRpm": null,
+       "note": "Continuous, sight every 6-8 strokes"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 100.0,
+        "high": 108.0
+       },
+       "cadenceRpm": null,
+       "note": "Deep-water start, fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 36,
+   "estTss": 33.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_open_water_skills",
+   "flexStep": 0
+  },
+  {
+   "id": "w_61a7d02a",
+   "date": "2027-01-12",
+   "sport": "bike",
+   "title": "VO2 ride: 5 x 4 min",
+   "purpose": "Raise the aerobic ceiling on the bike.",
+   "description": "Five 4-minute efforts at 108-118% of FTP with 4 minutes easy between. Aim for the highest power you can repeat for all five. Stay seated, 90+ rpm. This is the session the block exists for.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 108.0,
+        "high": 118.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 54.0,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_5x4",
+   "flexStep": 0
+  },
+  {
+   "id": "w_1509d1af",
+   "date": "2027-01-12",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_4a9d22ad",
+   "date": "2027-01-12",
+   "sport": "swim",
+   "title": "CSS swim: 10 x 100",
+   "purpose": "Threshold swim fitness at critical swim speed.",
+   "description": "Ten 100s at CSS pace on 15 seconds rest. Hold the same time on every rep; if you fade by more than 3 seconds, take an extra 15 seconds once. Count strokes on the last 25 to catch a dropping catch.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: swim, kick, pull"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 92.0,
+        "high": 98.0
+       },
+       "cadenceRpm": null,
+       "note": "Build"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 10,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 98.0,
+        "high": 102.0
+       },
+       "cadenceRpm": null,
+       "note": "CSS pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 78.0,
+      "high": 86.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 44,
+   "estTss": 47.8,
+   "blockId": "b_af611844",
+   "kind": "css",
+   "intensity": "hard",
+   "libraryId": "swim_css_10x100",
+   "flexStep": 0
+  },
+  {
+   "id": "w_a754bb4b",
+   "date": "2027-01-13",
+   "sport": "bike",
+   "title": "VO2 ride: 6 x 3 min",
+   "purpose": "VO2 stimulus with slightly shorter, sharper efforts.",
+   "description": "Six 3-minute efforts at 112-120% of FTP, 3 minutes easy between. Shorter reps let you ride a little harder than the 4-minute version. Keep cadence high and the upper body quiet.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 180,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 112.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 180,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 540,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 52.3,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_6x3",
+   "flexStep": 0
+  },
+  {
+   "id": "w_9c9664ee",
+   "date": "2027-01-13",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 3300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 55,
+   "estTss": 58.7,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_b06381a0",
+   "date": "2027-01-13",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 38,
+   "estTss": 38.8,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_738b95be",
+   "date": "2027-01-14",
+   "sport": "bike",
+   "title": "VO2 ride: 30/30s",
+   "purpose": "Time near VO2max with short, repeatable efforts.",
+   "description": "Three sets of 8 x 30 s hard / 30 s easy. Short intervals keep muscular strain lower than long ones while heart rate stays high across the set. Hold the same power on the last rep as the first; stop the set if power drops more than 10%.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, last 3 min building"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "repeat",
+       "times": 8,
+       "steps": [
+        {
+         "kind": "interval",
+         "durationSec": 30,
+         "distanceM": null,
+         "target": {
+          "type": "pct_ftp",
+          "low": 120.0,
+          "high": 130.0
+         },
+         "cadenceRpm": null,
+         "note": "Hard"
+        },
+        {
+         "kind": "interval",
+         "durationSec": 30,
+         "distanceM": null,
+         "target": {
+          "type": "pct_ftp",
+          "low": 45.0,
+          "high": 55.0
+         },
+         "cadenceRpm": null,
+         "note": "Easy"
+        }
+       ]
+      },
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Set recovery"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 540,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 45.6,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_30_30",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0a84d0ad",
+   "date": "2027-01-14",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2760,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 55,
+   "estTss": 57.9,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_ddadfe75",
+   "date": "2027-01-14",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_d8041ebc",
+   "date": "2027-01-15",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 6000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 125,
+   "estTss": 81.6,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_2b88ea19",
+   "date": "2027-01-15",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 3000,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 50,
+   "estTss": 53.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_bebec9e4",
+   "date": "2027-01-16",
+   "sport": "bike",
+   "title": "VO2 ride: 4 x 5 min",
+   "purpose": "Long VO2 intervals: sustained time at max aerobic power.",
+   "description": "Four 5-minute efforts just above FTP-plus, equal recoveries. These are the hardest VO2 format: pace the first one so the fourth is still on target. Breathing should be maximal by minute 3.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 300,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 106.0,
+        "high": 114.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 300,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 52.6,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_4x5",
+   "flexStep": 0
+  },
+  {
+   "id": "w_2249c761",
+   "date": "2027-01-16",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2760,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 55,
+   "estTss": 57.9,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_dedc487b",
+   "date": "2027-01-16",
+   "sport": "swim",
+   "title": "Technique swim",
+   "purpose": "Fix the stroke: hips up, even catch.",
+   "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy swim, focus on hips"
+    },
+    {
+     "kind": "repeat",
+     "times": 8,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 75.0,
+        "high": 85.0
+       },
+       "cadenceRpm": null,
+       "note": "Drill / swim by 25"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 86.0,
+        "high": 92.0
+       },
+       "cadenceRpm": null,
+       "note": "Smooth, hold form"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 31,
+   "estTss": 21.9,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_technique",
+   "flexStep": 0
+  },
+  {
+   "id": "w_3792302b",
+   "date": "2027-01-17",
+   "sport": "bike",
+   "title": "VO2 ride: 5 x 4 min",
+   "purpose": "Raise the aerobic ceiling on the bike.",
+   "description": "Five 4-minute efforts at 108-118% of FTP with 4 minutes easy between. Aim for the highest power you can repeat for all five. Stay seated, 90+ rpm. This is the session the block exists for.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 108.0,
+        "high": 118.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 54.0,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_5x4",
+   "flexStep": 0
+  },
+  {
+   "id": "w_6f8949de",
+   "date": "2027-01-17",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 91.6,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_5b3fcc12",
+   "date": "2027-01-18",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 1860,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 40,
+   "estTss": 41.9,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_e1b5a563",
+   "date": "2027-01-19",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2400,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 40,
+   "estTss": 42.7,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_c5dc960c",
+   "date": "2027-01-19",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 900.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 55,
+   "estTss": 56.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_4cfad5a1",
+   "date": "2027-01-20",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 70,
+   "estTss": 40.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_1d7a303a",
+   "date": "2027-01-20",
+   "sport": "run",
+   "title": "VO2 touch: 4 x 2 min",
+   "purpose": "Keep VO2 fitness alive in a down week at low cost.",
+   "description": "A short reminder session: four 2-minute efforts at 5K pace with equal jog. Enough to keep the stimulus without digging a hole in a recovery week.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 74.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 120,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 105.0,
+        "high": 110.0
+       },
+       "cadenceRpm": null,
+       "note": "5K effort"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 120,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Jog"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 540,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 40,
+   "estTss": 44.0,
+   "blockId": "b_af611844",
+   "kind": "vo2_touch",
+   "intensity": "hard",
+   "libraryId": "run_vo2_touch",
+   "flexStep": 0
+  },
+  {
+   "id": "w_aa760cf4",
+   "date": "2027-01-20",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_89623a2e",
+   "date": "2027-01-21",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 70,
+   "estTss": 40.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_51c6b4d9",
+   "date": "2027-01-21",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 1860,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 40,
+   "estTss": 41.9,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_23e2b09d",
+   "date": "2027-01-22",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_3df9dea6",
+   "date": "2027-01-22",
+   "sport": "swim",
+   "title": "CSS swim: 5 x 200",
+   "purpose": "Hold threshold pace for longer repeats.",
+   "description": "Five 200s at CSS pace on 20 seconds rest. Longer reps test whether the hips stay up when you tire: squeeze the glutes and keep the head neutral.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: swim, kick, pull"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 92.0,
+        "high": 98.0
+       },
+       "cadenceRpm": null,
+       "note": "Build"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 200.0,
+       "target": {
+        "type": "pct_css",
+        "low": 97.0,
+        "high": 101.0
+       },
+       "cadenceRpm": null,
+       "note": "CSS pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 78.0,
+      "high": 86.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 44,
+   "estTss": 49.1,
+   "blockId": "b_af611844",
+   "kind": "css",
+   "intensity": "hard",
+   "libraryId": "swim_css_5x200",
+   "flexStep": 0
+  },
+  {
+   "id": "w_c7a95984",
+   "date": "2027-01-23",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 90,
+   "estTss": 57.0,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_fc08f7ad",
+   "date": "2027-01-24",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 3300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 70,
+   "estTss": 40.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_4efc8fe3",
+   "date": "2027-01-24",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 63.9,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_f4152b55",
+   "date": "2027-01-25",
+   "sport": "swim",
+   "title": "Technique swim",
+   "purpose": "Fix the stroke: hips up, even catch.",
+   "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 350.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy swim, focus on hips"
+    },
+    {
+     "kind": "repeat",
+     "times": 8,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 75.0,
+        "high": 85.0
+       },
+       "cadenceRpm": null,
+       "note": "Drill / swim by 25"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 86.0,
+        "high": 92.0
+       },
+       "cadenceRpm": null,
+       "note": "Smooth, hold form"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 35,
+   "estTss": 25.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_technique",
+   "flexStep": 0
+  },
+  {
+   "id": "w_dff0b5fa",
+   "date": "2027-01-26",
+   "sport": "bike",
+   "title": "VO2 ride: 30/30s",
+   "purpose": "Time near VO2max with short, repeatable efforts.",
+   "description": "Three sets of 8 x 30 s hard / 30 s easy. Short intervals keep muscular strain lower than long ones while heart rate stays high across the set. Hold the same power on the last rep as the first; stop the set if power drops more than 10%.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, last 3 min building"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "repeat",
+       "times": 8,
+       "steps": [
+        {
+         "kind": "interval",
+         "durationSec": 30,
+         "distanceM": null,
+         "target": {
+          "type": "pct_ftp",
+          "low": 120.0,
+          "high": 130.0
+         },
+         "cadenceRpm": null,
+         "note": "Hard"
+        },
+        {
+         "kind": "interval",
+         "durationSec": 30,
+         "distanceM": null,
+         "target": {
+          "type": "pct_ftp",
+          "low": 45.0,
+          "high": 55.0
+         },
+         "cadenceRpm": null,
+         "note": "Easy"
+        }
+       ]
+      },
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Set recovery"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 540,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 45.6,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_30_30",
+   "flexStep": 0
+  },
+  {
+   "id": "w_4b2ffa91",
+   "date": "2027-01-26",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_48284426",
+   "date": "2027-01-26",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_5a9e185e",
+   "date": "2027-01-27",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_9e9c6e42",
+   "date": "2027-01-27",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_8a211a90",
+   "date": "2027-01-27",
+   "sport": "swim",
+   "title": "Open-water skills",
+   "purpose": "Sighting and continuous swimming for race day.",
+   "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 300.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 94.0
+       },
+       "cadenceRpm": null,
+       "note": "Continuous, sight every 6-8 strokes"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 100.0,
+        "high": 108.0
+       },
+       "cadenceRpm": null,
+       "note": "Deep-water start, fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 36,
+   "estTss": 33.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_open_water_skills",
+   "flexStep": 0
+  },
+  {
+   "id": "w_aa5d1e77",
+   "date": "2027-01-28",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_fa479c49",
+   "date": "2027-01-28",
+   "sport": "run",
+   "title": "VO2 run: 5 x 3 min",
+   "purpose": "Raise the aerobic ceiling that is holding back your running.",
+   "description": "Five 3-minute efforts at roughly 5K pace with 2:30 jog recoveries. Even pacing: the last rep should match the first. On a flat stretch or track, not the hill from home.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 840,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 74.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, then 4 strides"
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 180,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 105.0,
+        "high": 110.0
+       },
+       "cadenceRpm": null,
+       "note": "5K effort"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 150,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Jog"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 720,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 54,
+   "estTss": 61.5,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "run_vo2_5x3",
+   "flexStep": 0
+  },
+  {
+   "id": "w_e252b381",
+   "date": "2027-01-28",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_72a9083f",
+   "date": "2027-01-29",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_a17011a9",
+   "date": "2027-01-29",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_3e3e3a63",
+   "date": "2027-01-30",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 6600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 135,
+   "estTss": 88.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_177cc6ee",
+   "date": "2027-01-30",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_5c6baedf",
+   "date": "2027-01-30",
+   "sport": "swim",
+   "title": "CSS swim: 10 x 100",
+   "purpose": "Threshold swim fitness at critical swim speed.",
+   "description": "Ten 100s at CSS pace on 15 seconds rest. Hold the same time on every rep; if you fade by more than 3 seconds, take an extra 15 seconds once. Count strokes on the last 25 to catch a dropping catch.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: swim, kick, pull"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 92.0,
+        "high": 98.0
+       },
+       "cadenceRpm": null,
+       "note": "Build"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 10,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 98.0,
+        "high": 102.0
+       },
+       "cadenceRpm": null,
+       "note": "CSS pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 78.0,
+      "high": 86.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 44,
+   "estTss": 47.8,
+   "blockId": "b_af611844",
+   "kind": "css",
+   "intensity": "hard",
+   "libraryId": "swim_css_10x100",
+   "flexStep": 0
+  },
+  {
+   "id": "w_59e8f970",
+   "date": "2027-01-31",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4800,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 95,
+   "estTss": 102.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_9254ba60",
+   "date": "2027-01-31",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 38,
+   "estTss": 38.8,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_7baf184d",
+   "date": "2027-02-01",
+   "sport": "swim",
+   "title": "Open-water skills",
+   "purpose": "Sighting and continuous swimming for race day.",
+   "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 300.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 94.0
+       },
+       "cadenceRpm": null,
+       "note": "Continuous, sight every 6-8 strokes"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 100.0,
+        "high": 108.0
+       },
+       "cadenceRpm": null,
+       "note": "Deep-water start, fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 36,
+   "estTss": 33.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_open_water_skills",
+   "flexStep": 0
+  },
+  {
+   "id": "w_986b1249",
+   "date": "2027-02-02",
+   "sport": "bike",
+   "title": "VO2 ride: 4 x 5 min",
+   "purpose": "Long VO2 intervals: sustained time at max aerobic power.",
+   "description": "Four 5-minute efforts just above FTP-plus, equal recoveries. These are the hardest VO2 format: pace the first one so the fourth is still on target. Breathing should be maximal by minute 3.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 300,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 106.0,
+        "high": 114.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 300,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 52.6,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_4x5",
+   "flexStep": 0
+  },
+  {
+   "id": "w_9e1a3f76",
+   "date": "2027-02-02",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_24095da0",
+   "date": "2027-02-02",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_31d7ec82",
+   "date": "2027-02-03",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_2d45d671",
+   "date": "2027-02-03",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0b64284a",
+   "date": "2027-02-03",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 38,
+   "estTss": 38.8,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_ed21f8b3",
+   "date": "2027-02-04",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_893334ff",
+   "date": "2027-02-04",
+   "sport": "run",
+   "title": "VO2 run: 6 x 800 m",
+   "purpose": "VO2 stimulus measured by distance on the track.",
+   "description": "Six 800 m repeats at 5K pace or slightly faster with 400 m jog recoveries. Run them by pace, not feel. Stop if form breaks down: the hip history says quality over quantity.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 74.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, then 4 strides"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 800.0,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 106.0,
+        "high": 110.0
+       },
+       "cadenceRpm": null,
+       "note": "5K pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 70.0
+       },
+       "cadenceRpm": null,
+       "note": "Jog"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 54,
+   "estTss": 64.9,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "run_vo2_6x800",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0e58746a",
+   "date": "2027-02-04",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_9e4dc874",
+   "date": "2027-02-05",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_527c0367",
+   "date": "2027-02-05",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0f3a4b9a",
+   "date": "2027-02-06",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 6600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 135,
+   "estTss": 88.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_cf06afe2",
+   "date": "2027-02-06",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_c334bcd1",
+   "date": "2027-02-06",
+   "sport": "swim",
+   "title": "CSS swim: 5 x 200",
+   "purpose": "Hold threshold pace for longer repeats.",
+   "description": "Five 200s at CSS pace on 20 seconds rest. Longer reps test whether the hips stay up when you tire: squeeze the glutes and keep the head neutral.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: swim, kick, pull"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 92.0,
+        "high": 98.0
+       },
+       "cadenceRpm": null,
+       "note": "Build"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 200.0,
+       "target": {
+        "type": "pct_css",
+        "low": 97.0,
+        "high": 101.0
+       },
+       "cadenceRpm": null,
+       "note": "CSS pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 78.0,
+      "high": 86.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 44,
+   "estTss": 49.1,
+   "blockId": "b_af611844",
+   "kind": "css",
+   "intensity": "hard",
+   "libraryId": "swim_css_5x200",
+   "flexStep": 0
+  },
+  {
+   "id": "w_dcf71237",
+   "date": "2027-02-07",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4800,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 95,
+   "estTss": 102.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_fb7155fe",
+   "date": "2027-02-07",
+   "sport": "swim",
+   "title": "Technique swim",
+   "purpose": "Fix the stroke: hips up, even catch.",
+   "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 350.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy swim, focus on hips"
+    },
+    {
+     "kind": "repeat",
+     "times": 8,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 75.0,
+        "high": 85.0
+       },
+       "cadenceRpm": null,
+       "note": "Drill / swim by 25"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 86.0,
+        "high": 92.0
+       },
+       "cadenceRpm": null,
+       "note": "Smooth, hold form"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 35,
+   "estTss": 25.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_technique",
+   "flexStep": 0
+  },
+  {
+   "id": "w_7a145163",
+   "date": "2027-02-08",
+   "sport": "swim",
+   "title": "Aerobic swim: 400s",
+   "purpose": "Aerobic swim volume with a steady stroke.",
+   "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 400.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 93.0
+       },
+       "cadenceRpm": null,
+       "note": "Steady, odd reps pull"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 38,
+   "estTss": 38.8,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_pull",
+   "flexStep": 0
+  },
+  {
+   "id": "w_4aea9331",
+   "date": "2027-02-09",
+   "sport": "bike",
+   "title": "VO2 ride: 5 x 4 min",
+   "purpose": "Raise the aerobic ceiling on the bike.",
+   "description": "Five 4-minute efforts at 108-118% of FTP with 4 minutes easy between. Aim for the highest power you can repeat for all five. Stay seated, 90+ rpm. This is the session the block exists for.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up with 2 x 1 min openers"
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 108.0,
+        "high": 118.0
+       },
+       "cadenceRpm": null,
+       "note": "VO2"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 240,
+       "distanceM": null,
+       "target": {
+        "type": "pct_ftp",
+        "low": 45.0,
+        "high": 55.0
+       },
+       "cadenceRpm": null,
+       "note": "Easy spin"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 60,
+   "estTss": 54.0,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "bike_vo2_5x4",
+   "flexStep": 0
+  },
+  {
+   "id": "w_b8d5e144",
+   "date": "2027-02-09",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_16d08092",
+   "date": "2027-02-09",
+   "sport": "strength",
+   "title": "Leg strength A: single-leg and hips",
+   "purpose": "Hip stability and single-leg strength for injury prevention.",
+   "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_a",
+   "flexStep": 1
+  },
+  {
+   "id": "w_d9f89150",
+   "date": "2027-02-10",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_1488b893",
+   "date": "2027-02-10",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_783e461b",
+   "date": "2027-02-10",
+   "sport": "swim",
+   "title": "Technique swim",
+   "purpose": "Fix the stroke: hips up, even catch.",
+   "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 350.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy swim, focus on hips"
+    },
+    {
+     "kind": "repeat",
+     "times": 8,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 75.0,
+        "high": 85.0
+       },
+       "cadenceRpm": null,
+       "note": "Drill / swim by 25"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 86.0,
+        "high": 92.0
+       },
+       "cadenceRpm": null,
+       "note": "Smooth, hold form"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 35,
+   "estTss": 25.6,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_endurance_technique",
+   "flexStep": 0
+  },
+  {
+   "id": "w_b643a6ec",
+   "date": "2027-02-11",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_ecbff47f",
+   "date": "2027-02-11",
+   "sport": "run",
+   "title": "VO2 run: 5 x 3 min",
+   "purpose": "Raise the aerobic ceiling that is holding back your running.",
+   "description": "Five 3-minute efforts at roughly 5K pace with 2:30 jog recoveries. Even pacing: the last rep should match the first. On a flat stretch or track, not the hill from home.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 840,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 74.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up, then 4 strides"
+    },
+    {
+     "kind": "repeat",
+     "times": 5,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 180,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 105.0,
+        "high": 110.0
+       },
+       "cadenceRpm": null,
+       "note": "5K effort"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 150,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Jog"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": 720,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 54,
+   "estTss": 61.5,
+   "blockId": "b_af611844",
+   "kind": "vo2",
+   "intensity": "hard",
+   "libraryId": "run_vo2_5x3",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0e9a38b2",
+   "date": "2027-02-11",
+   "sport": "strength",
+   "title": "Leg strength B: posterior chain",
+   "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+   "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 480,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 3.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: mobility, glute activation"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 1920,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 5.0,
+      "high": 6.0
+     },
+     "cadenceRpm": null,
+     "note": "Main sets"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "rpe",
+      "low": 2.0,
+      "high": 2.0
+     },
+     "cadenceRpm": null,
+     "note": "Mobility"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 30.0,
+   "blockId": "b_af611844",
+   "kind": "strength",
+   "intensity": "moderate",
+   "libraryId": "strength_legs_b",
+   "flexStep": 1
+  },
+  {
+   "id": "w_3d242cbc",
+   "date": "2027-02-12",
+   "sport": "bike",
+   "title": "Endurance ride",
+   "purpose": "Aerobic volume at low cost.",
+   "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 58.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4200,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 56.0,
+      "high": 65.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 85,
+   "estTss": 49.5,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "bike_endurance_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_bab4a7ad",
+   "date": "2027-02-12",
+   "sport": "run",
+   "title": "Easy run",
+   "purpose": "Aerobic volume and running frequency.",
+   "description": "Conversational pace, flat effort. More short easy runs spread the weekly mileage over more days, which is what has kept your hips healthy. If the foot or hip speaks up, walk home.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2700,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 48.0,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy",
+   "flexStep": 0
+  },
+  {
+   "id": "w_aa3e463c",
+   "date": "2027-02-13",
+   "sport": "bike",
+   "title": "Long ride",
+   "purpose": "Durability: hold aerobic power for hours.",
+   "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 900,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 50.0,
+      "high": 60.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 6600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 60.0,
+      "high": 70.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady Z2, fuel every 20 min"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_ftp",
+      "low": 45.0,
+      "high": 55.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 135,
+   "estTss": 88.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "bike_long_z2",
+   "flexStep": 1
+  },
+  {
+   "id": "w_9788e387",
+   "date": "2027-02-13",
+   "sport": "run",
+   "title": "Easy run with strides",
+   "purpose": "Aerobic volume plus a touch of leg speed.",
+   "description": "Easy running, then six relaxed 20-second strides with full recovery. Strides are fast but never strained: they keep mechanics sharp without adding load.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 2160,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 76.0,
+      "high": 84.0
+     },
+     "cadenceRpm": null,
+     "note": "Easy"
+    },
+    {
+     "kind": "repeat",
+     "times": 6,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": 20,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 110.0,
+        "high": 120.0
+       },
+       "cadenceRpm": null,
+       "note": "Stride"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 70,
+       "distanceM": null,
+       "target": {
+        "type": "pct_threshold_pace",
+        "low": 60.0,
+        "high": 72.0
+       },
+       "cadenceRpm": null,
+       "note": "Walk or jog"
+      }
+     ]
+    }
+   ],
+   "estDurationMin": 45,
+   "estTss": 47.3,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "easy",
+   "libraryId": "run_easy_strides",
+   "flexStep": 0
+  },
+  {
+   "id": "w_0f8b9576",
+   "date": "2027-02-13",
+   "sport": "swim",
+   "title": "CSS swim: 10 x 100",
+   "purpose": "Threshold swim fitness at critical swim speed.",
+   "description": "Ten 100s at CSS pace on 15 seconds rest. Hold the same time on every rep; if you fade by more than 3 seconds, take an extra 15 seconds once. Count strokes on the last 25 to catch a dropping catch.",
+   "isKeySession": true,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 400.0,
+     "target": {
+      "type": "pct_css",
+      "low": 82.0,
+      "high": 90.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up: swim, kick, pull"
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 92.0,
+        "high": 98.0
+       },
+       "cadenceRpm": null,
+       "note": "Build"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 10,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 100.0,
+       "target": {
+        "type": "pct_css",
+        "low": 98.0,
+        "high": 102.0
+       },
+       "cadenceRpm": null,
+       "note": "CSS pace"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 15,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 78.0,
+      "high": 86.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 44,
+   "estTss": 47.8,
+   "blockId": "b_af611844",
+   "kind": "css",
+   "intensity": "hard",
+   "libraryId": "swim_css_10x100",
+   "flexStep": 0
+  },
+  {
+   "id": "w_f7d142c4",
+   "date": "2027-02-14",
+   "sport": "run",
+   "title": "Long run",
+   "purpose": "Durability for the back half of the run leg.",
+   "description": "Steady aerobic long run. Start at the easy end and let pace come to you; no surges. Take in carbs every 30 minutes to test what the gut tolerates.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": 600,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 72.0,
+      "high": 80.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease in"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 4800,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 78.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Steady"
+    },
+    {
+     "kind": "interval",
+     "durationSec": 300,
+     "distanceM": null,
+     "target": {
+      "type": "pct_threshold_pace",
+      "low": 70.0,
+      "high": 78.0
+     },
+     "cadenceRpm": null,
+     "note": "Ease out"
+    }
+   ],
+   "estDurationMin": 95,
+   "estTss": 102.7,
+   "blockId": "b_af611844",
+   "kind": "long",
+   "intensity": "easy",
+   "libraryId": "run_long",
+   "flexStep": 1
+  },
+  {
+   "id": "w_5602c910",
+   "date": "2027-02-14",
+   "sport": "swim",
+   "title": "Open-water skills",
+   "purpose": "Sighting and continuous swimming for race day.",
+   "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+   "isKeySession": false,
+   "steps": [
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 200.0,
+     "target": {
+      "type": "pct_css",
+      "low": 80.0,
+      "high": 88.0
+     },
+     "cadenceRpm": null,
+     "note": "Warm-up"
+    },
+    {
+     "kind": "repeat",
+     "times": 3,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 300.0,
+       "target": {
+        "type": "pct_css",
+        "low": 88.0,
+        "high": 94.0
+       },
+       "cadenceRpm": null,
+       "note": "Continuous, sight every 6-8 strokes"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "repeat",
+     "times": 4,
+     "steps": [
+      {
+       "kind": "interval",
+       "durationSec": null,
+       "distanceM": 50.0,
+       "target": {
+        "type": "pct_css",
+        "low": 100.0,
+        "high": 108.0
+       },
+       "cadenceRpm": null,
+       "note": "Deep-water start, fast"
+      },
+      {
+       "kind": "interval",
+       "durationSec": 30,
+       "distanceM": null,
+       "target": {
+        "type": "rpe",
+        "low": 0.0,
+        "high": 0.0
+       },
+       "cadenceRpm": null,
+       "note": "Rest"
+      }
+     ]
+    },
+    {
+     "kind": "interval",
+     "durationSec": null,
+     "distanceM": 100.0,
+     "target": {
+      "type": "pct_css",
+      "low": 75.0,
+      "high": 85.0
+     },
+     "cadenceRpm": null,
+     "note": "Cool-down"
+    }
+   ],
+   "estDurationMin": 36,
+   "estTss": 33.4,
+   "blockId": "b_af611844",
+   "kind": "endurance",
+   "intensity": "moderate",
+   "libraryId": "swim_open_water_skills",
+   "flexStep": 0
+  }
+ ],
+ "emphases": [],
+ "reweights": [],
+ "exceptions": [
+  {
+   "key": "ctl_ramp:2027-01-11",
+   "rule": "ctl_ramp",
+   "excess": 0.789,
+   "reason": "Week 2 of VO2 block is overloaded on purpose (6 hard sessions requested) and a down week follows to absorb it. Allowed for this week only."
+  },
+  {
+   "key": "hard_consecutive_days:2027-01-11",
+   "rule": "hard_consecutive_days",
+   "excess": 3.0,
+   "reason": "Week 2 of VO2 block is overloaded on purpose (6 hard sessions requested) and a down week follows to absorb it. Allowed for this week only."
+  },
+  {
+   "key": "hard_sessions_per_week:2027-01-11",
+   "rule": "hard_sessions_per_week",
+   "excess": 2.0,
+   "reason": "Week 2 of VO2 block is overloaded on purpose (6 hard sessions requested) and a down week follows to absorb it. Allowed for this week only."
+  }
+ ]
+}

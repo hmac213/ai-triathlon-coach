@@ -1,0 +1,127 @@
+{
+  "id": 1,
+  "name": "Generate the VO2 block",
+  "today": "2026-12-28",
+  "setup": [],
+  "request": "Jan 4–Feb 14: 6-week VO2 block. Wk 1 test week: 5K TT and FTP test, keep a 2h long ride and 90' long run. Wk 2: 4–5 bike VO2 sessions. Wk 3: down week with a touch of run VO2. Wks 4–6: one run and one bike VO2 each. Ventura Half (Feb 21) is a C-race fitness test.",
+  "expect": "Match that week structure; bike 7-8h, run 5-6h, swim 2-3h in load weeks; one hard swim per week; 2 strength sessions per week; no FAIL rulings.",
+  "offlineInterpretation": {
+    "reply": "Built as a front-loaded VO2 block. Week 1 tests FTP, 5K and CSS so every target in the block is set from fresh numbers. Week 2 concentrates five bike VO2 sessions while you are fresh: the bike is your limiter and tolerates dense intensity far better than running does with your hip history. Week 3 backs off to absorb it with one short run VO2 touch. Weeks 4-6 hold one bike and one run VO2 session each, inside your normal hours, leading into Ventura as a C-race fitness test.",
+    "operations": [
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "The athlete specified the block week by week; the front-loaded VO2 template matches it.",
+        "block": {
+          "name": "VO2 block",
+          "start": "2027-01-04",
+          "end": "2027-02-14",
+          "purpose": "vo2",
+          "templateId": "vo2_front_loaded",
+          "loadShape": "front_loaded",
+          "weekPattern": [
+            "test",
+            "load",
+            "down",
+            "load",
+            "load",
+            "load"
+          ],
+          "keySessions": [
+            "Bike VO2 intervals",
+            "Run VO2 intervals",
+            "CSS swim"
+          ],
+          "weekKeySessions": [
+            [
+              {
+                "sport": "bike",
+                "kind": "test",
+                "count": 1,
+                "libraryId": "bike_ftp_test"
+              },
+              {
+                "sport": "run",
+                "kind": "test",
+                "count": 1,
+                "libraryId": "run_5k_tt"
+              },
+              {
+                "sport": "swim",
+                "kind": "test",
+                "count": 1
+              },
+              {
+                "sport": "bike",
+                "kind": "long",
+                "count": 1,
+                "durationMin": 120,
+                "note": "Keep the 2 h long ride"
+              },
+              {
+                "sport": "run",
+                "kind": "long",
+                "count": 1,
+                "durationMin": 90,
+                "note": "Keep the 90 min long run"
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 5,
+                "note": "Front-loaded bike VO2"
+              }
+            ],
+            [
+              {
+                "sport": "run",
+                "kind": "vo2_touch",
+                "count": 1,
+                "note": "A touch of run VO2"
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ],
+            [
+              {
+                "sport": "bike",
+                "kind": "vo2",
+                "count": 1
+              },
+              {
+                "sport": "run",
+                "kind": "vo2",
+                "count": 1
+              }
+            ]
+          ],
+          "rationale": "Raise the aerobic ceiling: a concentrated bike VO2 week while fresh, a down week to absorb it, then one bike and one run VO2 session per week into Ventura."
+        }
+      }
+    ]
+  }
+}

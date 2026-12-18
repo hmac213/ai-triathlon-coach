@@ -1,0 +1,590 @@
+[
+  {
+    "id": "swim_css_10x100",
+    "sport": "swim",
+    "kind": "css",
+    "title": "CSS swim: 10 x 100",
+    "purpose": "Threshold swim fitness at critical swim speed.",
+    "description": "Ten 100s at CSS pace on 15 seconds rest. Hold the same time on every rep; if you fade by more than 3 seconds, take an extra 15 seconds once. Count strokes on the last 25 to catch a dropping catch.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 82,
+          "high": 90
+        },
+        "distanceM": 400,
+        "note": "Warm-up: swim, kick, pull"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 92,
+              "high": 98
+            },
+            "distanceM": 50,
+            "note": "Build"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 15,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "repeat",
+        "times": 10,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 98,
+              "high": 102
+            },
+            "distanceM": 100,
+            "note": "CSS pace"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 15,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 78,
+          "high": 86
+        },
+        "distanceM": 200,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_css_5x200",
+    "sport": "swim",
+    "kind": "css",
+    "title": "CSS swim: 5 x 200",
+    "purpose": "Hold threshold pace for longer repeats.",
+    "description": "Five 200s at CSS pace on 20 seconds rest. Longer reps test whether the hips stay up when you tire: squeeze the glutes and keep the head neutral.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 82,
+          "high": 90
+        },
+        "distanceM": 400,
+        "note": "Warm-up: swim, kick, pull"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 92,
+              "high": 98
+            },
+            "distanceM": 50,
+            "note": "Build"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 15,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "repeat",
+        "times": 5,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 97,
+              "high": 101
+            },
+            "distanceM": 200,
+            "note": "CSS pace"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 20,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 78,
+          "high": 86
+        },
+        "distanceM": 200,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_css_test",
+    "sport": "swim",
+    "kind": "test",
+    "title": "CSS test: 400 + 200",
+    "purpose": "Measure critical swim speed to set swim paces.",
+    "description": "Swim a 400 time trial, rest 5 minutes, then a 200 time trial. CSS pace per 100 is (T400 - T200) / 2. Pace the 400 evenly: going out too fast is the usual mistake.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 82,
+          "high": 90
+        },
+        "distanceM": 400,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 95,
+              "high": 102
+            },
+            "distanceM": 50,
+            "note": "Build to fast"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 20,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 101,
+          "high": 106
+        },
+        "distanceM": 400,
+        "note": "400 time trial"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 0,
+          "high": 0
+        },
+        "durationSec": 300,
+        "note": "Rest"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 104,
+          "high": 110
+        },
+        "distanceM": 200,
+        "note": "200 time trial"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 75,
+          "high": 85
+        },
+        "distanceM": 300,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_endurance_pull",
+    "sport": "swim",
+    "kind": "endurance",
+    "title": "Aerobic swim: 400s",
+    "purpose": "Aerobic swim volume with a steady stroke.",
+    "description": "Steady 400s with a pull buoy on alternate reps. Smooth and long; breathe every three strokes to even out the catch on the weaker arm.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 80,
+          "high": 88
+        },
+        "distanceM": 300,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 88,
+              "high": 93
+            },
+            "distanceM": 400,
+            "note": "Steady, odd reps pull"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 30,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 75,
+          "high": 85
+        },
+        "distanceM": 100,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_endurance_technique",
+    "sport": "swim",
+    "kind": "endurance",
+    "title": "Technique swim",
+    "purpose": "Fix the stroke: hips up, even catch.",
+    "description": "Drill-focused easy swim. Side-kick and catch-up drills for body position, single-arm for the non-dominant catch, then easy swimming holding the feel. Short enough to stay engaged from the first length to the last.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 80,
+          "high": 88
+        },
+        "distanceM": 600,
+        "note": "Easy swim, focus on hips"
+      },
+      {
+        "kind": "repeat",
+        "times": 8,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 75,
+              "high": 85
+            },
+            "distanceM": 50,
+            "note": "Drill / swim by 25"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 15,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 86,
+              "high": 92
+            },
+            "distanceM": 100,
+            "note": "Smooth, hold form"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 20,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 75,
+          "high": 85
+        },
+        "distanceM": 100,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_open_water_skills",
+    "sport": "swim",
+    "kind": "endurance",
+    "title": "Open-water skills",
+    "purpose": "Sighting and continuous swimming for race day.",
+    "description": "Pool session with open-water habits: sight every 6-8 strokes on the continuous swims, and practice deep-water starts. Sighting was costing you time in the ocean swim.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 80,
+          "high": 88
+        },
+        "distanceM": 500,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 88,
+              "high": 94
+            },
+            "distanceM": 300,
+            "note": "Continuous, sight every 6-8 strokes"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 30,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 100,
+              "high": 108
+            },
+            "distanceM": 50,
+            "note": "Deep-water start, fast"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 30,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 75,
+          "high": 85
+        },
+        "distanceM": 100,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_speed_12x50",
+    "sport": "swim",
+    "kind": "speed",
+    "title": "Speed swim: 12 x 50",
+    "purpose": "Top-end swim speed and stroke rate.",
+    "description": "Twelve fast 50s on generous rest. Faster than CSS with clean form: high elbow, strong finish. Full recovery between reps keeps quality high.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 82,
+          "high": 90
+        },
+        "distanceM": 400,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 92,
+              "high": 98
+            },
+            "distanceM": 50,
+            "note": "Build"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 15,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "repeat",
+        "times": 12,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_css",
+              "low": 105,
+              "high": 112
+            },
+            "distanceM": 50,
+            "note": "Fast"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "rpe",
+              "low": 0,
+              "high": 0
+            },
+            "durationSec": 30,
+            "note": "Rest"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 78,
+          "high": 86
+        },
+        "distanceM": 200,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "swim_recovery",
+    "sport": "swim",
+    "kind": "recovery",
+    "title": "Easy swim",
+    "purpose": "Recovery and feel for the water.",
+    "description": "Easy continuous swimming, mixing strokes if you like. No clock. The point is to keep the four-swims-a-week habit and loosen up.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_css",
+          "low": 78,
+          "high": 86
+        },
+        "distanceM": 1200,
+        "note": "Easy, relaxed"
+      }
+    ],
+    "flexStep": 0
+  }
+]

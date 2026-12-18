@@ -1,0 +1,90 @@
+{
+  "profile": {
+    "name": "Henry",
+    "thresholds": {
+      "bikeFtpW": 240,
+      "runThresholdPaceSecPerMi": 460,
+      "runThresholdHr": 182,
+      "maxHr": 200,
+      "swimCssSecPer100m": 128
+    },
+    "availability": {
+      "swim": {"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "maxSessionsPerWeek": 4},
+      "bike": {"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "maxSessionsPerWeek": 6},
+      "run": {"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "maxSessionsPerWeek": 6},
+      "strength": {"days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "maxSessionsPerWeek": 2}
+    },
+    "maxSessionsPerDay": 3,
+    "weeklyHoursTarget": {
+      "bike": [7, 8],
+      "run": [5, 6],
+      "swim": [2, 3],
+      "strength": [1, 1.75]
+    },
+    "currentFitness": {
+      "ctl": 75,
+      "weeklyHours": {"bike": 0, "run": 5, "swim": 2, "strength": 1.5}
+    },
+    "limiters": [
+      "bike muscular strength (legs give out before lungs)",
+      "aerobic ceiling (VO2max) on the run",
+      "swim technique: sinking hips, asymmetric catch, sighting"
+    ],
+    "constraints": [
+      "History of run overuse injuries when ramping: right hip Jun 2026, left hip Sep 2026",
+      "Injuries came from too much intensity on too few runs per week; spread mileage over more runs",
+      "Right foot pain (outer underside) since Dec 2026, flares when walking",
+      "Left foot arch collapse when running",
+      "No bike access until Jan 4, 2027",
+      "Trains mostly indoors on a smart trainer; lives on a hill, so brick runs start downhill",
+      "Tends to cut swims short; committed to 4 swims per week in 2027"
+    ],
+    "preferences": {
+      "targetUnits": {"bike": "watts", "run": "pace", "swim": "pace"},
+      "easyDay": "mon",
+      "longRideDay": "sat",
+      "longRunDay": "sun"
+    },
+    "standingSessions": [
+      {"sport": "swim", "kind": "css", "count": 1, "note": "One hard swim per week"},
+      {"sport": "strength", "kind": "strength", "count": 2, "note": "Two leg strength sessions per week"}
+    ],
+    "background": [
+      "Started running Feb 2026; half marathon PR 1:43 (May 2026); peak run week 59 mi",
+      "Added swimming after May 2026 and cycling in late Jul 2026",
+      "FTP tests: 204 W early Sep, 227 W early Oct 2026; current estimate 240 W. Cares about the trend, not one number",
+      "First 70.3 at La Quinta, Dec 6 2026: 5:45 (swim 46:19, bike 2:49 at ~160 W, run ~1:58)",
+      "Run threshold pace has been roughly flat since May 2026",
+      "Dislikes RPE as a primary signal; prefers power, pace, HR and HR drift",
+      "Default easy ride is about 60% of FTP",
+      "Wants reasoning and specific pushback, not agreement"
+    ]
+  },
+  "season": {
+    "name": "2027",
+    "start": "2027-01-04",
+    "end": "2027-10-31",
+    "races": [
+      {"name": "Ventura Half Marathon", "date": "2027-02-21", "priority": "C", "distance": "half marathon", "sport": "run", "estDurationMin": 100, "intent": "Fitness test at the end of the VO2 block"},
+      {"name": "IRONMAN 70.3 Northern California", "date": "2027-05-23", "priority": "B", "distance": "70.3", "sport": "bike", "estDurationMin": 320, "intent": "Mini taper; check sub-10 progress"},
+      {"name": "SF Marathon", "date": "2027-07-25", "priority": "C", "distance": "marathon", "sport": "run", "estDurationMin": 215, "intent": "Steady long run, mini run-only taper"},
+      {"name": "IRONMAN California", "date": "2027-10-17", "priority": "A", "distance": "ironman", "sport": "bike", "estDurationMin": 600, "intent": "First full Ironman, goal sub-10"}
+    ]
+  },
+  "rules": {
+    "ctlRampMaxPerWeek": 6,
+    "runIncreaseMaxPct": 10,
+    "maxHardSessionsLoadWeek": 4,
+    "maxHardSessionsDownWeek": 2,
+    "maxWeeksBetweenDownWeeks": 4,
+    "downWeekTssRange": [0.6, 0.7],
+    "bRaceTssRange": [0.6, 0.7],
+    "easyDayMaxTss": 60,
+    "weeklyHoursTolerance": 0.1,
+    "strengthTss": 30,
+    "strengthCountsAsHard": false,
+    "hardMinSec": 360,
+    "hardFraction": {"bike": 0.9, "run": 0.94, "swim": 0.96},
+    "lifts": []
+  }
+}

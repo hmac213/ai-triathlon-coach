@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+.venv/
+*.db
+node_modules/
+.next/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,812 @@
+[
+  {
+    "id": "bike_endurance_z2",
+    "sport": "bike",
+    "kind": "endurance",
+    "title": "Endurance ride",
+    "purpose": "Aerobic volume at low cost.",
+    "description": "Steady Z2 at about 60% of FTP, 85-95 rpm. This is your default easy ride: it should feel almost too easy, and heart rate should stay flat. If HR drifts more than 5% in the second half, back off or shorten.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 58
+        },
+        "durationSec": 600,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 56,
+          "high": 65
+        },
+        "durationSec": 3300,
+        "note": "Steady Z2"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 300,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 1
+  },
+  {
+    "id": "bike_recovery",
+    "sport": "bike",
+    "kind": "recovery",
+    "title": "Recovery spin",
+    "purpose": "Blood flow without adding fatigue.",
+    "description": "Very easy spinning at high cadence. No efforts. If the legs feel heavy, cut it short: the goal is to arrive fresher for the next key session.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 2400,
+        "cadenceRpm": [
+          90,
+          100
+        ],
+        "note": "Easy spin"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_long_z2",
+    "sport": "bike",
+    "kind": "long",
+    "title": "Long ride",
+    "purpose": "Durability: hold aerobic power for hours.",
+    "description": "Long steady ride in Z2, mostly in aero if the fit allows. Practice fueling at 80-100 g carbs per hour, building toward 120. Watch HR drift between the first and last hour: under 5% means the pace was right.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 60
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 60,
+          "high": 70
+        },
+        "durationSec": 6600,
+        "note": "Steady Z2, fuel every 20 min"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 1
+  },
+  {
+    "id": "bike_vo2_30_30",
+    "sport": "bike",
+    "kind": "vo2",
+    "title": "VO2 ride: 30/30s",
+    "purpose": "Time near VO2max with short, repeatable efforts.",
+    "description": "Three sets of 8 x 30 s hard / 30 s easy. Short intervals keep muscular strain lower than long ones while heart rate stays high across the set. Hold the same power on the last rep as the first; stop the set if power drops more than 10%.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up, last 3 min building"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "repeat",
+            "times": 8,
+            "steps": [
+              {
+                "kind": "interval",
+                "target": {
+                  "type": "pct_ftp",
+                  "low": 120,
+                  "high": 130
+                },
+                "durationSec": 30,
+                "note": "Hard"
+              },
+              {
+                "kind": "interval",
+                "target": {
+                  "type": "pct_ftp",
+                  "low": 45,
+                  "high": 55
+                },
+                "durationSec": 30,
+                "note": "Easy"
+              }
+            ]
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 240,
+            "note": "Set recovery"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_vo2_4x5",
+    "sport": "bike",
+    "kind": "vo2",
+    "title": "VO2 ride: 4 x 5 min",
+    "purpose": "Long VO2 intervals: sustained time at max aerobic power.",
+    "description": "Four 5-minute efforts just above FTP-plus, equal recoveries. These are the hardest VO2 format: pace the first one so the fourth is still on target. Breathing should be maximal by minute 3.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up with 2 x 1 min openers"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 106,
+              "high": 114
+            },
+            "durationSec": 300,
+            "note": "VO2"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 300,
+            "note": "Easy spin"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 300,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_vo2_5x4",
+    "sport": "bike",
+    "kind": "vo2",
+    "title": "VO2 ride: 5 x 4 min",
+    "purpose": "Raise the aerobic ceiling on the bike.",
+    "description": "Five 4-minute efforts at 108-118% of FTP with 4 minutes easy between. Aim for the highest power you can repeat for all five. Stay seated, 90+ rpm. This is the session the block exists for.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up with 2 x 1 min openers"
+      },
+      {
+        "kind": "repeat",
+        "times": 5,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 108,
+              "high": 118
+            },
+            "durationSec": 240,
+            "note": "VO2"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 240,
+            "note": "Easy spin"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 300,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_vo2_6x3",
+    "sport": "bike",
+    "kind": "vo2",
+    "title": "VO2 ride: 6 x 3 min",
+    "purpose": "VO2 stimulus with slightly shorter, sharper efforts.",
+    "description": "Six 3-minute efforts at 112-120% of FTP, 3 minutes easy between. Shorter reps let you ride a little harder than the 4-minute version. Keep cadence high and the upper body quiet.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up with 2 x 1 min openers"
+      },
+      {
+        "kind": "repeat",
+        "times": 6,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 112,
+              "high": 120
+            },
+            "durationSec": 180,
+            "note": "VO2"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 180,
+            "note": "Easy spin"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_threshold_3x12",
+    "sport": "bike",
+    "kind": "threshold",
+    "title": "Threshold ride: 3 x 12 min",
+    "purpose": "Lift sustainable power at FTP.",
+    "description": "Three 12-minute efforts at 95-100% of FTP with 5 minutes easy. Smooth and controlled: this should feel hard but repeatable, not maximal.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 95,
+              "high": 100
+            },
+            "durationSec": 720,
+            "note": "Threshold"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 300,
+            "note": "Easy"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 540,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_sweet_spot_3x15",
+    "sport": "bike",
+    "kind": "sweet_spot",
+    "title": "Sweet spot: 3 x 15 min",
+    "purpose": "Aerobic power with less cost than threshold.",
+    "description": "Three 15-minute efforts at 88-93% of FTP in aero position, 5 minutes easy between. A lot of quality minutes for moderate fatigue.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 88,
+              "high": 93
+            },
+            "durationSec": 900,
+            "note": "Sweet spot, aero"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 300,
+            "note": "Easy"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_tempo_2x20",
+    "sport": "bike",
+    "kind": "tempo",
+    "title": "Tempo ride: 2 x 20 min",
+    "purpose": "Muscular endurance at half-Ironman effort.",
+    "description": "Two 20-minute blocks at 76-85% of FTP in aero. Practice race fueling. Should feel steady and strong, never strained.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 65
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 2,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 76,
+              "high": 85
+            },
+            "durationSec": 1200,
+            "note": "Tempo, aero"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 50,
+              "high": 60
+            },
+            "durationSec": 300,
+            "note": "Easy"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 0
+  },
+  {
+    "id": "bike_low_cadence_4x8",
+    "sport": "bike",
+    "kind": "low_cadence",
+    "title": "Low-cadence strength: 4 x 8 min",
+    "purpose": "Bike muscular strength: high torque at moderate power.",
+    "description": "Four 8-minute efforts at 78-85% of FTP at 55-65 rpm, seated, hands relaxed, 4 minutes easy at normal cadence between. The low cadence loads the legs the way Mandeville does, without the cardiovascular cost of VO2 work. Stop if a knee complains.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 65
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 4,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 78,
+              "high": 85
+            },
+            "durationSec": 480,
+            "cadenceRpm": [
+              55,
+              65
+            ],
+            "note": "Seated, big gear"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 50,
+              "high": 60
+            },
+            "durationSec": 240,
+            "cadenceRpm": [
+              90,
+              100
+            ],
+            "note": "Spin"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 60
+        },
+        "durationSec": 720,
+        "note": "Easy Z2"
+      }
+    ],
+    "flexStep": 4
+  },
+  {
+    "id": "bike_low_cadence_6x5",
+    "sport": "bike",
+    "kind": "low_cadence",
+    "title": "Low-cadence torque: 6 x 5 min",
+    "purpose": "Bike muscular strength with shorter, heavier efforts.",
+    "description": "Six 5-minute efforts at 80-88% of FTP at 50-60 rpm, 3 minutes spinning between. Heavier torque than the 8-minute version. Keep the pedal stroke smooth through the top; this is strength work, not a cardio session.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 65
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 6,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 80,
+              "high": 88
+            },
+            "durationSec": 300,
+            "cadenceRpm": [
+              50,
+              60
+            ],
+            "note": "Seated, big gear"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 50,
+              "high": 60
+            },
+            "durationSec": 180,
+            "cadenceRpm": [
+              90,
+              100
+            ],
+            "note": "Spin"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 60
+        },
+        "durationSec": 720,
+        "note": "Easy Z2"
+      }
+    ],
+    "flexStep": 4
+  },
+  {
+    "id": "bike_ftp_test",
+    "sport": "bike",
+    "kind": "test",
+    "title": "FTP test: 20 min",
+    "purpose": "Measure bike threshold to set every power target.",
+    "description": "Standard 20-minute test. After the warm-up and a 5-minute blow-out, ride the best even effort you can hold for 20 minutes. FTP is 95% of the average. One number matters less than the trend, so pace it the same way each time.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 70
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 100,
+              "high": 110
+            },
+            "durationSec": 60,
+            "note": "Opener"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 45,
+              "high": 55
+            },
+            "durationSec": 60,
+            "note": "Easy"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 105,
+          "high": 112
+        },
+        "durationSec": 300,
+        "note": "Blow-out effort"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 480,
+        "note": "Easy"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 100,
+          "high": 108
+        },
+        "durationSec": 1200,
+        "note": "Test: best even 20 min"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 660,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 5
+  },
+  {
+    "id": "bike_race_pace_3x20",
+    "sport": "bike",
+    "kind": "race_specific",
+    "title": "70.3 race-pace ride: 3 x 20 min",
+    "purpose": "Rehearse half-Ironman power, position and fueling.",
+    "description": "Three 20-minute blocks at goal 70.3 power in aero, 5 minutes easy between. Fuel exactly as on race day and check HR drift across the three blocks.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 50,
+          "high": 65
+        },
+        "durationSec": 900,
+        "note": "Warm-up"
+      },
+      {
+        "kind": "repeat",
+        "times": 3,
+        "steps": [
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 76,
+              "high": 82
+            },
+            "durationSec": 1200,
+            "note": "Race pace, aero"
+          },
+          {
+            "kind": "interval",
+            "target": {
+              "type": "pct_ftp",
+              "low": 50,
+              "high": 60
+            },
+            "durationSec": 300,
+            "note": "Easy"
+          }
+        ]
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "pct_ftp",
+          "low": 45,
+          "high": 55
+        },
+        "durationSec": 600,
+        "note": "Cool-down"
+      }
+    ],
+    "flexStep": 3
+  }
+]

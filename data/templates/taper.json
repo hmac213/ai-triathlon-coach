@@ -1,0 +1,29 @@
+{
+  "id": "taper",
+  "name": "Taper",
+  "purpose": "taper",
+  "intensityDistribution": "polarized",
+  "loadShape": "step_down",
+  "weekPattern": [
+    "down",
+    "race"
+  ],
+  "keySessions": [
+    "Race-pace ride",
+    "Race-pace run",
+    "Short CSS swim"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "race_specific",
+      "count": 1
+    },
+    {
+      "sport": "run",
+      "kind": "race_specific",
+      "count": 1
+    }
+  ],
+  "reasoning": "Cut volume, keep a little race-pace intensity so the legs stay sharp, and arrive with positive form."
+}
