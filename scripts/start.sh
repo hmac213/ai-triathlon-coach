@@ -41,5 +41,11 @@ pids+=($!)
 echo
 echo "API: http://localhost:$API_PORT    UI: http://localhost:$WEB_PORT"
 echo "Ctrl-C to stop both."
-# Exit as soon as either one dies, which stops the other.
-wait -n
+# Exit as soon as either one dies, which stops the other. (A polling loop
+# rather than `wait -n`, which macOS's bash 3.2 does not have.)
+while true; do
+  for pid in "${pids[@]}"; do
+    kill -0 "$pid" 2>/dev/null || exit 1
+  done
+  sleep 1
+done
