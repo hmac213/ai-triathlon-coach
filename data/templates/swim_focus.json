@@ -1,0 +1,37 @@
+{
+  "id": "swim_focus",
+  "name": "Swim focus",
+  "purpose": "base",
+  "intensityDistribution": "threshold",
+  "loadShape": "flat",
+  "sportEmphasis": {
+    "swim": 0.24,
+    "bike": 0.4,
+    "run": 0.29,
+    "strength": 0.07
+  },
+  "weekPattern": [
+    "load",
+    "load",
+    "load",
+    "down"
+  ],
+  "keySessions": [
+    "CSS swim",
+    "Speed swim 12 x 50",
+    "Technique swim"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "swim",
+      "kind": "css",
+      "count": 1
+    },
+    {
+      "sport": "swim",
+      "kind": "speed",
+      "count": 1
+    }
+  ],
+  "reasoning": "Swimming is the weakest and least engaged discipline. Frequency and two quality swims per week move the stroke faster than volume alone, and short varied sessions keep it from getting boring."
+}

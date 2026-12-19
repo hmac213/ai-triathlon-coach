@@ -1,0 +1,24 @@
+{
+  "id": 6,
+  "name": "No running for 3 weeks",
+  "today": "2027-01-25",
+  "setup": [
+    1
+  ],
+  "request": "No running for 3 weeks.",
+  "expect": "Run removed for the range; critic notes the effect on run fitness before Ventura.",
+  "offlineInterpretation": {
+    "reply": "Removed every run from Jan 25 to Feb 14. Bike, swim and strength are untouched. Read the critic's note before you accept: this lands right before Ventura.",
+    "operations": [
+      {
+        "op": "reweight",
+        "start": "2027-01-25",
+        "end": "2027-02-14",
+        "sportEmphasis": {
+          "run": 0
+        },
+        "rationale": "The athlete asked for no running for three weeks from today."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "base",
+  "name": "Base",
+  "purpose": "base",
+  "intensityDistribution": "pyramidal",
+  "loadShape": "ramp",
+  "weekPattern": [
+    "load",
+    "load",
+    "load",
+    "down"
+  ],
+  "keySessions": [
+    "Long ride Z2",
+    "Long run",
+    "Tempo ride"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "tempo",
+      "count": 1
+    },
+    {
+      "sport": "run",
+      "kind": "endurance",
+      "count": 1,
+      "note": "Add strides"
+    }
+  ],
+  "reasoning": "Build aerobic volume and durability with little intensity. Three load weeks ramp hours, then a down week absorbs them. One tempo ride keeps muscular endurance without the recovery cost of threshold work."
+}

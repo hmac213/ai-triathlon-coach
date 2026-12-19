@@ -1,0 +1,37 @@
+{
+  "id": "build",
+  "name": "Setup: 70.3 build after the VO2 block",
+  "today": "2027-01-25",
+  "setup": [
+    1
+  ],
+  "request": "Add a 6-week build after the VO2 block, starting with Ventura week.",
+  "expect": "Setup step for eval 4; not scored.",
+  "offlineInterpretation": {
+    "reply": "A six-week 70.3 build. Ventura week is a down week with the race replacing the hard run.",
+    "operations": [
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Continue from the VO2 block into the 70.3 build.",
+        "block": {
+          "name": "70.3 build",
+          "start": "2027-02-15",
+          "end": "2027-03-28",
+          "purpose": "build",
+          "templateId": "build",
+          "loadShape": "flat",
+          "weekPattern": [
+            "down",
+            "load",
+            "load",
+            "down",
+            "load",
+            "load"
+          ],
+          "rationale": "Turn the higher ceiling into sustainable power and pace for the May 70.3."
+        }
+      }
+    ]
+  }
+}

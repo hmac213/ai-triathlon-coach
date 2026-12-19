@@ -1,0 +1,32 @@
+{
+  "id": "bike_strength",
+  "name": "Bike strength (low cadence)",
+  "purpose": "build",
+  "intensityDistribution": "pyramidal",
+  "loadShape": "ramp",
+  "sportEmphasis": {
+    "bike": 0.5,
+    "run": 0.3,
+    "swim": 0.13,
+    "strength": 0.07
+  },
+  "weekPattern": [
+    "load",
+    "load",
+    "load",
+    "down"
+  ],
+  "keySessions": [
+    "Low-cadence 4 x 8 min",
+    "Low-cadence torque 6 x 5 min",
+    "Long ride"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "low_cadence",
+      "count": 2
+    }
+  ],
+  "reasoning": "High-torque, low-cadence work targets muscular strength on the bike, the athlete's stated limiter, at moderate power so it can sit beside run training without stacking hard days."
+}

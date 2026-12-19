@@ -1,0 +1,16 @@
+{
+  "id": "recovery",
+  "name": "Recovery",
+  "purpose": "recovery",
+  "intensityDistribution": "polarized",
+  "loadShape": "flat",
+  "weekPattern": [
+    "down"
+  ],
+  "keySessions": [
+    "Easy swim",
+    "Easy spin"
+  ],
+  "keySessionSpecs": [],
+  "reasoning": "Absorb the previous block or a race. Easy aerobic work only; no hard sessions."
+}

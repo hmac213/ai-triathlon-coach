@@ -1,0 +1,12 @@
+{
+  "llm": {
+    "backend": "auto",
+    "interpretModel": "claude-opus-5-5",
+    "fillModel": "claude-opus-5-5",
+    "criticModel": "claude-opus-5-5",
+    "effort": "high",
+    "maxTokens": 32000,
+    "refusalFallback": true
+  },
+  "maxFillRetries": 3
+}

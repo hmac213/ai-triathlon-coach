@@ -1,0 +1,60 @@
+{
+  "id": 5,
+  "name": "Off-template block",
+  "today": "2027-02-22",
+  "setup": [
+    1
+  ],
+  "request": "Give me a 4-week gravel block this winter.",
+  "expect": "A block composed off-template, labeled as such, with a rationale.",
+  "offlineInterpretation": {
+    "reply": "No saved template fits a gravel block, so I composed one from block attributes: bike-heavy, mostly aerobic, with low-cadence climbing work that doubles as strength for your limiter. It starts the week after Ventura.",
+    "operations": [
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Off-template request composed directly from block attributes.",
+        "block": {
+          "name": "Gravel block",
+          "start": "2027-02-22",
+          "end": "2027-03-21",
+          "purpose": "custom",
+          "sportEmphasis": {
+            "bike": 0.5,
+            "run": 0.28,
+            "swim": 0.15,
+            "strength": 0.07
+          },
+          "intensityDistribution": "pyramidal",
+          "loadShape": "ramp",
+          "weekPattern": [
+            "load",
+            "load",
+            "load",
+            "down"
+          ],
+          "keySessions": [
+            "Long gravel ride",
+            "Low-cadence climbing",
+            "Tempo ride"
+          ],
+          "keySessionSpecs": [
+            {
+              "sport": "bike",
+              "kind": "low_cadence",
+              "count": 1,
+              "note": "Seated climbing on gravel"
+            },
+            {
+              "sport": "bike",
+              "kind": "tempo",
+              "count": 1,
+              "note": "Sustained gravel tempo"
+            }
+          ],
+          "rationale": "Four weeks of bike-led aerobic volume on mixed terrain. Gravel climbing is naturally low cadence and high torque, which targets bike muscular strength, and the handling practice carries over to the hilly 70.3 course in May."
+        }
+      }
+    ]
+  }
+}

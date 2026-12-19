@@ -1,0 +1,71 @@
+{
+  "id": "vo2_front_loaded",
+  "name": "VO2 block, front-loaded",
+  "purpose": "vo2",
+  "intensityDistribution": "polarized",
+  "loadShape": "front_loaded",
+  "weekPattern": [
+    "load",
+    "down",
+    "load",
+    "load"
+  ],
+  "keySessions": [
+    "Bike VO2 intervals",
+    "Run VO2 intervals",
+    "CSS swim"
+  ],
+  "keySessionSpecs": [
+    {
+      "sport": "bike",
+      "kind": "vo2",
+      "count": 1
+    },
+    {
+      "sport": "run",
+      "kind": "vo2",
+      "count": 1
+    }
+  ],
+  "weekKeySessions": [
+    [
+      {
+        "sport": "bike",
+        "kind": "vo2",
+        "count": 4
+      }
+    ],
+    [
+      {
+        "sport": "run",
+        "kind": "vo2_touch",
+        "count": 1
+      }
+    ],
+    [
+      {
+        "sport": "bike",
+        "kind": "vo2",
+        "count": 1
+      },
+      {
+        "sport": "run",
+        "kind": "vo2",
+        "count": 1
+      }
+    ],
+    [
+      {
+        "sport": "bike",
+        "kind": "vo2",
+        "count": 1
+      },
+      {
+        "sport": "run",
+        "kind": "vo2",
+        "count": 1
+      }
+    ]
+  ],
+  "reasoning": "A concentrated first week of bike VO2 sessions gives a large stimulus while the athlete is fresh, a down week absorbs it, and one bike and one run VO2 session per week maintain it. Bike carries the overload because cycling tolerates dense intensity better than running, which matters with a history of run overuse injuries."
+}

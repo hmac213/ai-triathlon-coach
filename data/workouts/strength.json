@@ -1,0 +1,108 @@
+[
+  {
+    "id": "strength_legs_a",
+    "sport": "strength",
+    "kind": "strength",
+    "title": "Leg strength A: single-leg and hips",
+    "purpose": "Hip stability and single-leg strength for injury prevention.",
+    "description": "Split squats, single-leg Romanian deadlifts, lateral band walks, side planks, calf raises. Three sets each, moderate load, full control. Strength and stability, not hypertrophy: leave two reps in reserve.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 2,
+          "high": 3
+        },
+        "durationSec": 480,
+        "note": "Warm-up: mobility, glute activation"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 5,
+          "high": 6
+        },
+        "durationSec": 1920,
+        "note": "Main sets"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 2,
+          "high": 2
+        },
+        "durationSec": 300,
+        "note": "Mobility"
+      }
+    ],
+    "flexStep": 1
+  },
+  {
+    "id": "strength_legs_b",
+    "sport": "strength",
+    "kind": "strength",
+    "title": "Leg strength B: posterior chain",
+    "purpose": "Posterior-chain strength to support the bike and protect the hips.",
+    "description": "Trap-bar or Romanian deadlifts, step-ups, hip thrusts, Copenhagen planks, foot and arch work. Three sets each. The arch and hip work target the left-foot collapse and the hip history.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 2,
+          "high": 3
+        },
+        "durationSec": 480,
+        "note": "Warm-up: mobility, glute activation"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 5,
+          "high": 6
+        },
+        "durationSec": 1920,
+        "note": "Main sets"
+      },
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 2,
+          "high": 2
+        },
+        "durationSec": 300,
+        "note": "Mobility"
+      }
+    ],
+    "flexStep": 1
+  },
+  {
+    "id": "strength_core_mobility",
+    "sport": "strength",
+    "kind": "mobility",
+    "title": "Core and mobility",
+    "purpose": "Trunk control and hip mobility with minimal fatigue.",
+    "description": "Dead bugs, bird dogs, planks, hip flexor and thoracic mobility. Easy enough for a recovery day.",
+    "tags": [],
+    "steps": [
+      {
+        "kind": "interval",
+        "target": {
+          "type": "rpe",
+          "low": 3,
+          "high": 4
+        },
+        "durationSec": 1500,
+        "note": "Circuit"
+      }
+    ],
+    "flexStep": 0
+  }
+]
