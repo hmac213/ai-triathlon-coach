@@ -21,6 +21,19 @@ override. See `SPEC.md` for the design and `CONTEXT.md` for the athlete.
 
 ## Run it
 
+The quick way, from the repo root:
+
+```bash
+scripts/start.sh
+```
+
+It installs dependencies, loads `backend/.env` if there is one, and starts
+the API on port 8000 and the UI on port 3000. Ctrl-C stops both.
+`scripts/check.sh` runs every check, and `scripts/evals.sh [anthropic]`
+runs the evals (offline unless you say otherwise).
+
+By hand:
+
 Backend (Python 3.12, [uv](https://docs.astral.sh/uv/)):
 
 ```bash
@@ -39,7 +52,10 @@ so the calendar has something to show.
 ## The LLM
 
 Interpret, fill and critique call Claude through the Anthropic SDK. Sign in
-with `ant auth login`, or set `ANTHROPIC_API_KEY`. Model names, effort and
+with `ant auth login`, or set `ANTHROPIC_API_KEY`. The backend reads the
+environment only; it does not load a `.env` file by itself. If you keep the
+key in `backend/.env` (git-ignored), start things with
+`uv run --env-file .env ...`. Model names, effort and
 retry counts are in `data/config.json`. Refusal fallback is enabled there
 (`refusalFallback`): if the model declines a request, the API retries it on
 a fallback model server-side.

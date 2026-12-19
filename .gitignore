@@ -9,3 +9,5 @@ node_modules/
 .ruff_cache/
 next-env.d.ts
 *.tsbuildinfo
+.env
+.env.*
