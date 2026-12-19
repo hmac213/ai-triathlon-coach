@@ -21,6 +21,19 @@ override. See `SPEC.md` for the design and `CONTEXT.md` for the athlete.
 
 ## Run it
 
+The quick way, from the repo root:
+
+```bash
+scripts/start.sh
+```
+
+It installs dependencies, loads `backend/.env` if there is one, and starts
+the API on port 8000 and the UI on port 3000. Ctrl-C stops both.
+`scripts/check.sh` runs every check, and `scripts/evals.sh [anthropic]`
+runs the evals (offline unless you say otherwise).
+
+By hand:
+
 Backend (Python 3.12, [uv](https://docs.astral.sh/uv/)):
 
 ```bash
