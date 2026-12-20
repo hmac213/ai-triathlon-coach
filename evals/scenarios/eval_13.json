@@ -1,0 +1,29 @@
+{
+  "id": 13,
+  "name": "v1.1 #3: lock a session far out",
+  "today": "2027-04-05",
+  "setup": [
+    {
+      "id": 11,
+      "today": "2027-04-05"
+    }
+  ],
+  "request": "Lock a 100-mile ride with my dad on Sat May 1.",
+  "expect": "A locked workout on May 1; nearby targets adjusted (e.g. lighter day before); later edits cannot move or change it.",
+  "offlineInterpretation": {
+    "reply": "Locked: a 100-mile ride with your dad on Saturday May 1. That week's target now counts it and keeps the day before easy. I cannot move or change it; if it gets in the way of something, I will tell you.",
+    "summary": "Adds a locked 100-mile ride on Saturday May 1. The week's target is rebuilt around it, with the day before kept easy.",
+    "operations": [
+      {
+        "op": "insert_workout",
+        "date": "2027-05-01",
+        "sport": "bike",
+        "kind": "long",
+        "durationMin": 345,
+        "title": "100-mile ride with Dad",
+        "locked": true,
+        "rationale": "A fixed ride with the athlete's dad; locked at their request."
+      }
+    ]
+  }
+}

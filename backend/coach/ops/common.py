@@ -2,6 +2,7 @@
 
 import dataclasses
 import datetime
+from typing import Literal
 
 from coach import library
 from coach.models import common, plan, profile, proposal
@@ -29,11 +30,14 @@ class DirtyRange:
         start: First dirty date.
         end: Last dirty date.
         sports: Sports to rebuild; all sports when None.
+        scope: "all" rebuilds sessions and week targets; "targets"
+            rebuilds only week targets and leaves sessions alone.
     """
 
     start: datetime.date
     end: datetime.date
     sports: tuple[common.Sport, ...] | None = None
+    scope: Literal["all", "targets"] = "all"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -99,12 +103,42 @@ def without_workouts(
     end: datetime.date,
     sports: tuple[common.Sport, ...] | None = None,
 ) -> plan.Plan:
-    """Returns the plan without the workouts in a date range."""
+    """Returns the plan without the workouts in a date range.
+
+    Locked workouts always stay.
+    """
     kept = [
         w
         for w in current.workouts
-        if not (
+        if w.locked
+        or not (
             start <= w.date <= end and (sports is None or w.sport in sports)
         )
     ]
     return current.model_copy(update={"workouts": kept})
+
+
+def find_milestone(current: plan.Plan, milestone_id: str) -> plan.Milestone:
+    """Returns the milestone with `milestone_id`.
+
+    Raises:
+        OpError: If there is no such milestone.
+    """
+    for milestone in current.milestones:
+        if milestone.id == milestone_id:
+            return milestone
+    known = ", ".join(m.id for m in current.milestones) or "none"
+    raise OpError(f"no milestone with id {milestone_id!r} (have: {known})")
+
+
+def require_unlocked(workout: plan.Workout) -> None:
+    """Refuses to touch a locked workout.
+
+    Raises:
+        OpError: If the workout is locked.
+    """
+    if workout.locked:
+        raise OpError(
+            f"{workout.title!r} on {workout.date.isoformat()} is locked "
+            "by the athlete; plan around it, or ask them to unlock it"
+        )

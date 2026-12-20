@@ -9,6 +9,7 @@ Sport = Literal["swim", "bike", "run", "strength"]
 SPORTS: tuple[Sport, ...] = ("swim", "bike", "run", "strength")
 Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 WeekPattern = Literal["load", "down", "test", "race"]
+WeekType = Literal["load", "down", "test", "peak", "race", "taper"]
 
 
 class CoachModel(pydantic.BaseModel):

@@ -101,11 +101,35 @@ def _shift_later(
             blocks.append(block)
     workouts = [
         w.model_copy(update={"date": dates.add_days(w.date, days)})
-        if w.date >= start
+        if w.date >= start and not w.locked
         else w
         for w in current.workouts
     ]
-    return current.model_copy(update={"blocks": blocks, "workouts": workouts})
+    targets = [
+        t.model_copy(update={"week_start": dates.add_days(t.week_start, days)})
+        if t.week_start >= start
+        else t
+        for t in current.week_targets
+    ]
+    milestones = [
+        m.model_copy(
+            update={
+                "week_start": dates.add_days(m.week_start, days),
+                "day": dates.add_days(m.day, days) if m.day else None,
+            }
+        )
+        if m.week_start >= start and m.race_name is None
+        else m
+        for m in current.milestones
+    ]
+    return current.model_copy(
+        update={
+            "blocks": blocks,
+            "workouts": workouts,
+            "week_targets": targets,
+            "milestones": milestones,
+        }
+    )
 
 
 def insert_block(
@@ -217,6 +241,14 @@ def delete_block(
     del ctx
     block = common.find_block(current, op.block_id)
     blocks = [b for b in current.blocks if b.id != block.id]
-    current = current.model_copy(update={"blocks": blocks})
+    milestones = [m for m in current.milestones if m.block_id != block.id]
+    targets = [t for t in current.week_targets if t.block_id != block.id]
+    current = current.model_copy(
+        update={
+            "blocks": blocks,
+            "milestones": milestones,
+            "week_targets": targets,
+        }
+    )
     current = common.without_workouts(current, block.start, block.end)
     return common.OpResult(plan=current.normalized())

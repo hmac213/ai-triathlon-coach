@@ -2,6 +2,10 @@
   "id": 7,
   "name": "Ask the coach to choose",
   "today": "2026-12-28",
+  "horizon": {
+    "detailWeeks": 60,
+    "targetWeeks": 60
+  },
   "setup": [],
   "request": "Front-loaded or even VO2 block for me? Long or short intervals?",
   "expect": "A recommendation with reasons tied to the profile (bike limiter, recent FTP gains), not a generic answer.",

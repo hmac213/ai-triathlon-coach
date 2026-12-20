@@ -12,7 +12,7 @@ from typing import Any
 import anthropic
 import pydantic
 
-from coach import blocks, dates, library, prompts
+from coach import blocks, dates, horizon, library, prompts
 from coach.llm import base
 from coach.load import fitness
 from coach.models import operations, plan, proposal
@@ -27,6 +27,7 @@ class Settings:
 
     interpret_model: str = "claude-opus-5-5"
     fill_model: str = "claude-opus-5-5"
+    sketch_model: str = "claude-opus-5-5"
     critic_model: str = "claude-opus-5-5"
     effort: str = "high"
     max_tokens: int = 32000
@@ -48,7 +49,17 @@ def _workout_line(workout: plan.Workout) -> dict[str, Any]:
         "min": workout.est_duration_min,
         "intensity": workout.intensity,
         "key": workout.is_key_session,
+        "locked": workout.locked,
+        "missed": workout.missed,
     }
+
+
+def _kinds(lib: library.Library) -> dict[str, list[str]]:
+    """Lists the session kinds the library has, per sport."""
+    out: dict[str, set[str]] = {}
+    for workout in lib.workouts.values():
+        out.setdefault(workout.sport, set()).add(workout.kind)
+    return {sport: sorted(kinds) for sport, kinds in out.items()}
 
 
 def _library_index(lib: library.Library) -> list[dict[str, Any]]:
@@ -67,7 +78,7 @@ def _library_index(lib: library.Library) -> list[dict[str, Any]]:
 def _week_summary(
     current: plan.Plan, data: base.CriticInput
 ) -> list[dict[str, Any]]:
-    totals = fitness.weekly_totals(current.workouts, data.athlete)
+    totals = fitness.plan_totals(current, data.athlete)
     out = []
     for monday in sorted(totals):
         week = totals[monday]
@@ -77,6 +88,7 @@ def _week_summary(
         out.append(
             {
                 "weekStart": monday.isoformat(),
+                "fromWeekTarget": week.from_target,
                 "block": block.name if block else None,
                 "pattern": pattern,
                 "hours": {s: round(h, 1) for s, h in week.hours.items()},
@@ -215,18 +227,31 @@ class AnthropicBackend:
             "rules": _dump(data.rules),
             "templates": [_dump(t) for t in data.library.templates.values()],
             "library": _library_index(data.library),
+            "horizon": {
+                "start": data.anchor.isoformat() if data.anchor else None,
+                "detailWeeks": data.horizon.detail_weeks,
+                "targetWeeks": data.horizon.target_weeks,
+            },
             "plan": {
                 "blocks": [_dump(b) for b in data.plan.blocks],
+                "milestones": [_dump(m) for m in data.plan.milestones],
+                "weekTargets": [
+                    _dump(t)
+                    for t in horizon.planning_targets(data.plan).values()
+                ],
                 "workouts": [_workout_line(w) for w in data.plan.workouts],
                 "emphases": [_dump(e) for e in data.plan.emphases],
                 "reweights": [_dump(r) for r in data.plan.reweights],
+                "loadAdjustments": [
+                    _dump(a) for a in data.plan.load_adjustments
+                ],
             },
         }
         if data.error:
             payload["error"] = data.error
         return self._call(
             model=self._settings.interpret_model,
-            prompt_name="interpret_v1",
+            prompt_name="interpret_v2",
             tool_name="propose_operations",
             tool_description=(
                 "Propose the edit operations that carry out the athlete's "
@@ -267,11 +292,55 @@ class AnthropicBackend:
             payload=payload,
         )
 
+    def sketch(self, data: base.SketchInput) -> proposal.SketchResult:
+        """Writes hours, key-session sketches and a rationale per week."""
+        first = min(d.week_start for d in data.drafts)
+        recent = [
+            _workout_line(w)
+            for w in data.plan.workouts
+            if 0 < (first - w.date).days <= 14
+        ]
+        block_ids = {d.block_id for d in data.drafts}
+        payload = {
+            "request": data.request,
+            "profile": _dump(data.athlete),
+            "season": _dump(data.season),
+            "blocks": [_dump(b) for b in data.plan.blocks if b.id in block_ids],
+            "milestones": [
+                _dump(m) for m in data.plan.milestones if m.week_start >= first
+            ],
+            "lockedSessions": [
+                _workout_line(w) for w in data.plan.workouts if w.locked
+            ],
+            "lastTwoWeeksOfSessions": recent,
+            "drafts": [_dump(d) for d in data.drafts],
+            "libraryKinds": _kinds(data.library),
+            "feedback": list(data.feedback),
+        }
+        return self._call(
+            model=self._settings.sketch_model,
+            prompt_name="sketch_v1",
+            tool_name="write_week_targets",
+            tool_description=(
+                "Write hours per sport, key-session sketches and a "
+                "rationale for every drafted week."
+            ),
+            output=proposal.SketchResult,
+            payload=payload,
+        )
+
     def critique(self, data: base.CriticInput) -> proposal.CriticResult:
         """Rules on every violation and lists other concerns."""
         payload = {
             "today": data.today.isoformat(),
+            "source": data.source,
             "request": data.request,
+            "milestonesBefore": [_dump(m) for m in data.plan_before.milestones],
+            "milestonesAfter": [_dump(m) for m in data.plan_after.milestones],
+            "weekTargetsAfter": [
+                _dump(t)
+                for t in horizon.planning_targets(data.plan_after).values()
+            ],
             "profile": _dump(data.athlete),
             "season": _dump(data.season),
             "rules": _dump(data.rules),
@@ -284,7 +353,7 @@ class AnthropicBackend:
         }
         return self._call(
             model=self._settings.critic_model,
-            prompt_name="critic_v1",
+            prompt_name="critic_v2",
             tool_name="submit_review",
             tool_description=(
                 "Submit a ruling on every violation, plus other concerns."

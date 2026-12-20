@@ -25,6 +25,8 @@ class Slot(common.CoachModel):
     library_id: str | None = None
     note: str = ""
     week_pattern: common.WeekPattern = "load"
+    locked: bool = False
+    title: str | None = None
 
 
 class FilledSlot(common.CoachModel):
@@ -96,12 +98,44 @@ class CriticNote(common.CoachModel):
     suggested_fix: str = ""
 
 
+class MilestoneSuggestion(common.CoachModel):
+    """A milestone change the critic proposes; the athlete must approve.
+
+    Give `week_start` (and `day`) to move the milestone, `targets` to
+    resize it. Only the target fields given are changed.
+    """
+
+    milestone_id: str
+    week_start: datetime.date | None = None
+    day: datetime.date | None = None
+    targets: plan_models.MilestoneTargets | None = None
+    reason: str
+
+
 class CriticResult(common.CoachModel):
     """Structured output of the critic step."""
 
     rulings: list[Ruling] = []
     notes: list[CriticNote] = []
     summary: str = ""
+    milestone_suggestions: list[MilestoneSuggestion] = []
+
+
+class SketchedWeek(common.CoachModel):
+    """The sketch step's answer for one tier-2 week."""
+
+    week_start: datetime.date
+    hours_by_sport: dict[common.Sport, float]
+    key_sessions: list[plan_models.KeySessionSketch] = pydantic.Field(
+        description="Two or three key sessions; fewer in a down week."
+    )
+    rationale: str
+
+
+class SketchResult(common.CoachModel):
+    """Structured output of the sketch step."""
+
+    weeks: list[SketchedWeek]
 
 
 class WorkoutBrief(common.CoachModel):
@@ -165,6 +199,73 @@ class Diff(common.CoachModel):
     weekly_tss: list[WeekTss] = []
 
 
+class WeekTotals(common.CoachModel):
+    """Hours per sport and TSS for one week."""
+
+    hours: dict[common.Sport, float]
+    total_hours: float
+    tss: int
+
+
+ChangeStatus = Literal["added", "removed", "changed", "unchanged"]
+
+
+class SessionChange(common.CoachModel):
+    """One session of an affected week, before and after."""
+
+    status: ChangeStatus
+    before: plan_models.Workout | None = None
+    after: plan_models.Workout | None = None
+    what: str = ""
+    before_steps: list[plan_models.StepView] = []
+    after_steps: list[plan_models.StepView] = []
+
+
+class WeekDiff(common.CoachModel):
+    """One affected week: sessions (tier 1) or targets (tier 2)."""
+
+    week_start: datetime.date
+    tier: int
+    block_name: str | None = None
+    sessions: list[SessionChange] = []
+    target_before: plan_models.WeekTarget | None = None
+    target_after: plan_models.WeekTarget | None = None
+    totals_before: WeekTotals
+    totals_after: WeekTotals
+
+
+MilestoneOp = Literal["add", "update", "move", "delete"]
+
+
+class MilestoneChange(common.CoachModel):
+    """One milestone change, shown as its own row in the diff menu.
+
+    Attributes:
+        id: Stable id of this row, used to approve it.
+        op: What happens to the milestone.
+        before: The milestone before, if it existed.
+        after: The milestone after, if it still exists.
+        reason: Why.
+        origin: "request" when it carries out the athlete's request,
+            "coach" when the coach suggests it on its own.
+        applied: Whether the proposed plan already includes it. Coach
+            suggestions are not applied unless approved.
+        needs_check: Whether accepting requires approving this row.
+        resolves: Violation ids that no longer stand if it is approved.
+    """
+
+    id: str
+    op: MilestoneOp
+    before: plan_models.Milestone | None = None
+    after: plan_models.Milestone | None = None
+    reason: str = ""
+    origin: Literal["request", "coach"] = "request"
+    applied: bool = True
+    needs_check: bool = False
+    resolves: list[str] = []
+
+
+ProposalSource = Literal["request", "weekly_roll", "profile_change"]
 ProposalStatus = Literal["pending", "failed", "answer", "accepted", "rejected"]
 
 
@@ -173,10 +274,16 @@ class Proposal(common.CoachModel):
 
     id: str
     created_at: datetime.datetime
+    source: ProposalSource = "request"
     request: str
     reply: str
+    summary: str = ""
     operations: list[ops_models.Operation] = []
     status: ProposalStatus
+    has_fail: bool = False
+    milestone_changes: list[MilestoneChange] = []
+    weeks: list[WeekDiff] = []
+    base_hash: str = ""
     diff: Diff = Diff()
     violations: list[Violation] = []
     rulings: list[Ruling] = []
@@ -194,8 +301,11 @@ class Patch(common.CoachModel):
 
     id: int = 0
     created_at: datetime.datetime
+    source: ProposalSource = "request"
     request: str
     reply: str = ""
+    summary: str = ""
+    milestone_changes: list[MilestoneChange] = []
     operations: list[ops_models.Operation]
     violations: list[Violation]
     rulings: list[Ruling]

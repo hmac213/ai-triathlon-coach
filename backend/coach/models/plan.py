@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 import pydantic
 
-from coach.models import common
+from coach.models import common, profile
 
 TargetType = Literal[
     "pct_ftp", "pct_threshold_pace", "pct_css", "hr_zone", "rpe"
@@ -24,6 +24,15 @@ BlockPurpose = Literal[
 IntensityDistribution = Literal["polarized", "pyramidal", "threshold", "custom"]
 LoadShape = Literal["ramp", "flat", "front_loaded", "step_down", "custom"]
 Intensity = Literal["easy", "moderate", "hard"]
+MilestoneKind = Literal[
+    "peak_week",
+    "key_session",
+    "test",
+    "race_sim",
+    "down_week",
+    "race",
+    "custom",
+]
 
 
 class Target(common.CoachModel):
@@ -123,6 +132,96 @@ class Workout(common.CoachModel):
     intensity: Intensity = "easy"
     library_id: str | None = None
     flex_step: int | None = None
+    locked: bool = False
+    milestone_id: str | None = None
+    missed: bool = False
+
+
+class StepView(common.CoachModel):
+    """One line of a workout's step list, with resolved targets."""
+
+    depth: int
+    is_repeat: bool = False
+    times: int | None = None
+    length: str = ""
+    target: str = ""
+    cadence: str | None = None
+    note: str | None = None
+
+
+class KeySessionSketch(common.CoachModel):
+    """A key session described without intervals.
+
+    Attributes:
+        sport: The sport.
+        kind: A library kind where one fits (e.g. "vo2", "long"), so
+            the session can be written later; free text otherwise.
+        duration_min: Planned duration.
+        intensity: Plain words, e.g. "Z2" or "5x4 min at 115-120% FTP".
+        milestone_id: The milestone this session is, if any.
+        title: A short label for the calendar.
+        day: The likely day; the session may move when it is written.
+    """
+
+    sport: common.Sport
+    kind: str
+    duration_min: int = pydantic.Field(ge=10, le=900)
+    intensity: str
+    milestone_id: str | None = None
+    title: str = ""
+    day: datetime.date | None = None
+
+
+class WeekTarget(common.CoachModel):
+    """Tier 2: what a week must add up to, not its sessions."""
+
+    week_start: datetime.date
+    block_id: str
+    week_type: common.WeekType
+    hours_by_sport: dict[common.Sport, float]
+    tss_target: int = pydantic.Field(ge=0)
+    key_sessions: list[KeySessionSketch]
+    rationale: str
+
+
+class MilestoneTargets(common.CoachModel):
+    """Rough targets. Every field is optional."""
+
+    hours_by_sport: dict[common.Sport, float] | None = None
+    tss: int | None = None
+    sport: common.Sport | None = None
+    duration_min: int | None = None
+    distance_km: float | None = None
+    intensity: str | None = None
+    practice: list[str] = []
+
+
+class Milestone(common.CoachModel):
+    """A pinned key week or session that the plan builds toward.
+
+    `day` is set for a session and None for a whole week. `race_name`
+    is set on the milestones code creates for the season's races.
+    """
+
+    id: str
+    block_id: str
+    kind: MilestoneKind
+    title: str = pydantic.Field(min_length=1)
+    week_start: datetime.date
+    day: datetime.date | None = None
+    targets: MilestoneTargets = MilestoneTargets()
+    rationale: str
+    race_name: str | None = None
+
+
+class LoadAdjustment(common.CoachModel):
+    """A temporary scale on weekly load, e.g. easing back after illness."""
+
+    id: str
+    start: datetime.date
+    end: datetime.date
+    factor: float = pydantic.Field(gt=0, le=1.5)
+    reason: str
 
 
 class Emphasis(common.CoachModel):
@@ -163,6 +262,11 @@ class Plan(common.CoachModel):
     emphases: list[Emphasis] = []
     reweights: list[Reweight] = []
     exceptions: list[AcceptedException] = []
+    week_targets: list[WeekTarget] = []
+    milestones: list[Milestone] = []
+    load_adjustments: list[LoadAdjustment] = []
+    horizon_start: datetime.date | None = None
+    thresholds: profile.Thresholds | None = None
 
     def block_for(self, day: datetime.date) -> Block | None:
         """Returns the block containing `day`, if any."""
@@ -184,4 +288,48 @@ class Plan(common.CoachModel):
                 )
             )
         workouts.sort(key=lambda w: (w.date, w.sport, w.id))
-        return plan.model_copy(update={"workouts": workouts})
+        targets = []
+        for target in self.week_targets:
+            block = plan.block_in_week(target.week_start)
+            if block is not None:
+                targets.append(target.model_copy(update={"block_id": block.id}))
+        targets.sort(key=lambda t: t.week_start)
+        milestones = []
+        for milestone in self.milestones:
+            block = (
+                plan.block_for(milestone.day)
+                if milestone.day
+                else plan.block_in_week(milestone.week_start)
+            )
+            milestones.append(
+                milestone.model_copy(update={"block_id": block.id})
+                if block
+                else milestone
+            )
+        milestones.sort(key=lambda m: (m.day or m.week_start, m.id))
+        return plan.model_copy(
+            update={
+                "workouts": workouts,
+                "week_targets": targets,
+                "milestones": milestones,
+            }
+        )
+
+    def block_in_week(self, monday: datetime.date) -> Block | None:
+        """Returns the block covering most of the week of `monday`."""
+        best: Block | None = None
+        most = 0
+        for block in self.blocks:
+            first = max(block.start, monday)
+            last = min(block.end, monday + datetime.timedelta(days=6))
+            days = (last - first).days + 1
+            if days > most:
+                best, most = block, days
+        return best
+
+    def target_for(self, monday: datetime.date) -> WeekTarget | None:
+        """Returns the week target for the week of `monday`, if any."""
+        for target in self.week_targets:
+            if target.week_start == monday:
+                return target
+        return None

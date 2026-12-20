@@ -1,0 +1,309 @@
+{
+  "id": 11,
+  "name": "v1.1 #1: initial plan for the season",
+  "today": "2026-12-28",
+  "setup": [],
+  "request": "Build my plan for the 2027 season.",
+  "expect": "Full sessions in weeks 1-2 only; week targets for weeks 3-6; blocks through IRONMAN California; 1-3 milestones per block; each race is a milestone.",
+  "offlineInterpretation": {
+    "reply": "Nine blocks from now to IRONMAN California: VO2 first, then threshold and bike strength into the 70.3, a summer build through the SF Marathon, and a specific Ironman build that peaks in mid-September. Only the first two weeks have sessions; the next four have week targets, and the rest is pinned by milestones so you can see what it is building toward.",
+    "summary": "Builds the 2027 season as nine blocks through IRONMAN California, with milestones pinned in each block. Sessions are written for the first two weeks and week targets for the four after that.",
+    "operations": [
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Raise the aerobic ceiling first, while there is no race pressure; the bike is the limiter and tolerates dense intensity.",
+        "block": {
+          "name": "VO2 block",
+          "start": "2027-01-04",
+          "end": "2027-02-14",
+          "purpose": "vo2",
+          "templateId": "vo2_front_loaded",
+          "rationale": "Raise the aerobic ceiling first, while there is no race pressure; the bike is the limiter and tolerates dense intensity.",
+          "weekPattern": [
+            "test",
+            "load",
+            "down",
+            "load",
+            "load",
+            "load"
+          ]
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Turn the new ceiling into sustainable power and pace. It opens with a lighter week around Ventura, a C-race fitness test.",
+        "block": {
+          "name": "Threshold build",
+          "start": "2027-02-15",
+          "end": "2027-03-28",
+          "purpose": "build",
+          "templateId": "build",
+          "rationale": "Turn the new ceiling into sustainable power and pace. It opens with a lighter week around Ventura, a C-race fitness test.",
+          "weekPattern": [
+            "down",
+            "load",
+            "load",
+            "load",
+            "down",
+            "load"
+          ]
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Muscular endurance on the bike is the stated limiter for 70.3 and Ironman pacing; low-cadence work addresses it directly.",
+        "block": {
+          "name": "Bike strength",
+          "start": "2027-03-29",
+          "end": "2027-05-09",
+          "purpose": "build",
+          "templateId": "bike_strength",
+          "rationale": "Muscular endurance on the bike is the stated limiter for 70.3 and Ironman pacing; low-cadence work addresses it directly."
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "A short taper into IRONMAN 70.3 Northern California: a B race, so two weeks and no more.",
+        "block": {
+          "name": "70.3 taper",
+          "start": "2027-05-10",
+          "end": "2027-05-23",
+          "purpose": "taper",
+          "templateId": "taper",
+          "rationale": "A short taper into IRONMAN 70.3 Northern California: a B race, so two weeks and no more."
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Absorb the 70.3 before the summer build; the hip history says not to rush back.",
+        "block": {
+          "name": "Recovery",
+          "start": "2027-05-24",
+          "end": "2027-06-06",
+          "purpose": "recovery",
+          "templateId": "recovery",
+          "rationale": "Absorb the 70.3 before the summer build; the hip history says not to rush back."
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Rebuild volume with threshold work. The SF Marathon at the end is a steady long run, not a race effort.",
+        "block": {
+          "name": "Summer build",
+          "start": "2027-06-07",
+          "end": "2027-07-25",
+          "purpose": "build",
+          "templateId": "build",
+          "rationale": "Rebuild volume with threshold work. The SF Marathon at the end is a steady long run, not a race effort.",
+          "weekPattern": [
+            "load",
+            "load",
+            "down",
+            "load",
+            "load",
+            "down",
+            "race"
+          ]
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Two easy weeks after the marathon so the Ironman build starts fresh.",
+        "block": {
+          "name": "Mid-season recovery",
+          "start": "2027-07-26",
+          "end": "2027-08-08",
+          "purpose": "recovery",
+          "templateId": "recovery",
+          "rationale": "Two easy weeks after the marathon so the Ironman build starts fresh."
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "The specific block: long rides, bricks and race-power work, peaking three weeks before the taper ends.",
+        "block": {
+          "name": "Ironman build",
+          "start": "2027-08-09",
+          "end": "2027-09-26",
+          "purpose": "race_specific",
+          "templateId": "build",
+          "rationale": "The specific block: long rides, bricks and race-power work, peaking three weeks before the taper ends.",
+          "weekPattern": [
+            "load",
+            "load",
+            "down",
+            "load",
+            "load",
+            "load",
+            "down"
+          ]
+        }
+      },
+      {
+        "op": "insert_block",
+        "overlap": "shrink",
+        "rationale": "Three weeks down into IRONMAN California, the A race.",
+        "block": {
+          "name": "Ironman taper",
+          "start": "2027-09-27",
+          "end": "2027-10-17",
+          "purpose": "taper",
+          "templateId": "taper",
+          "rationale": "Three weeks down into IRONMAN California, the A race.",
+          "weekPattern": [
+            "down",
+            "down",
+            "race"
+          ]
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "The heaviest week of the VO2 block. Holding it without the hip flaring up shows the run load is tolerable.",
+        "milestone": {
+          "kind": "custom",
+          "title": "Biggest VO2 week",
+          "weekStart": "2027-02-01",
+          "targets": {
+            "tss": 840,
+            "hoursBySport": {
+              "bike": 7.5,
+              "run": 5.5,
+              "swim": 2.5,
+              "strength": 1.5
+            }
+          },
+          "rationale": "The heaviest week of the VO2 block. Holding it without the hip flaring up shows the run load is tolerable."
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "First ride at half-Ironman duration plus an hour; proves fuelling at 80 g carbs/h.",
+        "milestone": {
+          "kind": "key_session",
+          "title": "4 h long ride",
+          "weekStart": "2027-03-08",
+          "targets": {
+            "sport": "bike",
+            "durationMin": 240,
+            "intensity": "Z2, ~68% FTP",
+            "practice": [
+              "80 g carbs/h"
+            ]
+          },
+          "rationale": "First ride at half-Ironman duration plus an hour; proves fuelling at 80 g carbs/h.",
+          "day": "2027-03-13"
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "The longest ride before the 70.3, with 3x30 min at race power to check the low-cadence work carries over.",
+        "milestone": {
+          "kind": "key_session",
+          "title": "4.5 h ride with race-power blocks",
+          "weekStart": "2027-04-19",
+          "targets": {
+            "sport": "bike",
+            "durationMin": 270,
+            "intensity": "Z2 with 3x30 min at 80% FTP"
+          },
+          "rationale": "The longest ride before the 70.3, with 3x30 min at race power to check the low-cadence work carries over.",
+          "day": "2027-04-24"
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "A full easy week. Its job is that you start the summer build wanting to train.",
+        "milestone": {
+          "kind": "down_week",
+          "title": "Recovery week after the 70.3",
+          "weekStart": "2027-05-24",
+          "targets": {},
+          "rationale": "A full easy week. Its job is that you start the summer build wanting to train."
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "Five hours on the bike at Ironman power into a 40 min run at race pace: the first full rehearsal of pacing and fuelling.",
+        "milestone": {
+          "kind": "race_sim",
+          "title": "Race-sim brick",
+          "weekStart": "2027-07-05",
+          "targets": {
+            "sport": "bike",
+            "durationMin": 300,
+            "intensity": "72% FTP, then 40 min run at race pace",
+            "practice": [
+              "90 g carbs/h",
+              "race kit"
+            ]
+          },
+          "rationale": "Five hours on the bike at Ironman power into a 40 min run at race pace: the first full rehearsal of pacing and fuelling.",
+          "day": "2027-07-10"
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "A marathon costs more than its TSS says. This week stays easy whatever the legs claim.",
+        "milestone": {
+          "kind": "down_week",
+          "title": "Reset after the marathon",
+          "weekStart": "2027-07-26",
+          "targets": {},
+          "rationale": "A marathon costs more than its TSS says. This week stays easy whatever the legs claim."
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "Ironman bike distance at about 70% of FTP. It proves the pacing and the fuelling plan five weeks out.",
+        "milestone": {
+          "kind": "key_session",
+          "title": "100-mile ride",
+          "weekStart": "2027-08-30",
+          "targets": {
+            "sport": "bike",
+            "durationMin": 330,
+            "distanceKm": 161,
+            "intensity": "~70% FTP",
+            "practice": [
+              "90 g carbs/h"
+            ]
+          },
+          "rationale": "Ironman bike distance at about 70% of FTP. It proves the pacing and the fuelling plan five weeks out.",
+          "day": "2027-09-04"
+        }
+      },
+      {
+        "op": "add_milestone",
+        "rationale": "The biggest week of the year, five weeks before the taper ends. Everything since January builds to being able to absorb it.",
+        "milestone": {
+          "kind": "peak_week",
+          "title": "Peak week",
+          "weekStart": "2027-09-13",
+          "targets": {
+            "tss": 880,
+            "hoursBySport": {
+              "bike": 8,
+              "run": 5,
+              "swim": 2.5,
+              "strength": 0.5
+            },
+            "practice": [
+              "90 g carbs/h on the long ride",
+              "race kit"
+            ]
+          },
+          "rationale": "The biggest week of the year, five weeks before the taper ends. Everything since January builds to being able to absorb it."
+        }
+      }
+    ]
+  }
+}

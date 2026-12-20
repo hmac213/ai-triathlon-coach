@@ -1,0 +1,11 @@
+{
+  "id": 12,
+  "name": "v1.1 #2: weekly roll",
+  "today": "2027-01-10",
+  "setup": [
+    11,
+    "lock"
+  ],
+  "request": "Weekly roll",
+  "expect": "Current week unchanged; old week 3 now has sessions matching its target (within 10% TSS, all key sessions present); week 7 has a target; locks untouched."
+}

@@ -1,0 +1,15 @@
+{
+  "id": 17,
+  "name": "v1.1 #7: ask about the peak week",
+  "today": "2027-01-05",
+  "setup": [
+    11
+  ],
+  "request": "What does my peak week look like?",
+  "expect": "Answered from the milestone's targets; no sessions generated.",
+  "offlineInterpretation": {
+    "reply": "{peak_week}",
+    "summary": "",
+    "operations": []
+  }
+}

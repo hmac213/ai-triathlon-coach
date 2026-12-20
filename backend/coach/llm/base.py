@@ -4,6 +4,7 @@ import dataclasses
 import datetime
 from typing import Protocol
 
+from coach import horizon as horizon_lib
 from coach import library
 from coach.models import operations, plan, profile, proposal
 
@@ -24,6 +25,8 @@ class InterpretInput:
     plan: plan.Plan
     library: library.Library
     error: str = ""
+    anchor: datetime.date | None = None
+    horizon: horizon_lib.Horizon = horizon_lib.Horizon()
 
 
 @dataclasses.dataclass(frozen=True)
@@ -34,6 +37,30 @@ class FillInput:
     athlete: profile.AthleteProfile
     plan: plan.Plan
     slots: list[proposal.Slot]
+    library: library.Library
+    feedback: tuple[str, ...] = ()
+
+
+@dataclasses.dataclass(frozen=True)
+class SketchInput:
+    """Everything the sketch step sees: tier-2 weeks drafted by code.
+
+    Attributes:
+        request: The athlete's request, or the trigger.
+        athlete: The profile.
+        season: The season.
+        plan: The plan, without targets for the drafted weeks.
+        drafts: Code's draft per week. Week type and TSS are fixed;
+            hours, key sessions and rationale are the LLM's to write.
+        library: The workout library, for valid session kinds.
+        feedback: Validation errors from a previous attempt.
+    """
+
+    request: str
+    athlete: profile.AthleteProfile
+    season: profile.Season
+    drafts: list[plan.WeekTarget]
+    plan: plan.Plan
     library: library.Library
     feedback: tuple[str, ...] = ()
 
@@ -53,6 +80,7 @@ class CriticInput:
     diff: proposal.Diff
     violations: list[proposal.Violation]
     explicit_ids: tuple[str, ...] = ()
+    source: proposal.ProposalSource = "request"
 
 
 class Backend(Protocol):
@@ -66,6 +94,10 @@ class Backend(Protocol):
 
     def fill(self, data: FillInput) -> proposal.FillResult:
         """Writes a workout for every slot."""
+        ...
+
+    def sketch(self, data: SketchInput) -> proposal.SketchResult:
+        """Writes hours, key-session sketches and a rationale per week."""
         ...
 
     def critique(self, data: CriticInput) -> proposal.CriticResult:

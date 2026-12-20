@@ -10,7 +10,7 @@ import collections
 import dataclasses
 import datetime
 
-from coach import blocks, dates, library
+from coach import blocks, dates, horizon, library
 from coach.load import rules as rule_checks
 from coach.models import common, plan, profile, proposal
 from coach.ops import common as ops_common
@@ -35,6 +35,10 @@ _LONG = {"bike": (0.30, 90, 300), "run": (0.28, 60, 150)}
 _DEFAULT_KEY_MINUTES = 60
 # Placement cost at which a day counts as full for an easy session.
 _CROWDED = 250.0
+# Minutes from which a locked session shapes the days around it.
+_BIG_LOCK = 150
+# A load adjustment below this turns the week's key sessions down.
+_EASE_DOWN = 0.8
 
 
 @dataclasses.dataclass
@@ -47,6 +51,7 @@ class _Session:
     key: bool = False
     note: str = ""
     library_id: str | None = None
+    day: datetime.date | None = None
 
 
 def _round5(minutes: float) -> int:
@@ -112,6 +117,7 @@ def week_hours(
     pattern = blocks.pattern_for(block, index)
     position = _load_position(block, index)
     neutral = ops_common.neutral_emphasis(athlete)
+    scale = _PATTERN_VOLUME[pattern] * horizon.load_factor(current, monday)
     out: dict[common.Sport, float] = {}
     for sport, (low, high) in athlete.weekly_hours_target.items():
         if sport == "strength":
@@ -120,7 +126,7 @@ def week_hours(
         relative = _emphasis(current, block, sport, monday) / neutral[sport]
         if abs(relative - 1.0) < 0.1:
             relative = 1.0
-        out[sport] = base * relative * _PATTERN_VOLUME[pattern]
+        out[sport] = base * relative * scale
     return out
 
 
@@ -135,19 +141,29 @@ class _Calendar:
             collections.defaultdict(list)
         )
         for workout in current.workouts:
+            if workout.missed:
+                continue
+            # A long locked session (a group ride, a local race) is
+            # treated as hard so the days around it stay light.
+            big = workout.locked and workout.est_duration_min >= _BIG_LOCK
             self.days[workout.date].append(
                 _Session(
                     sport=workout.sport,
                     kind=workout.kind,
                     minutes=workout.est_duration_min,
-                    hard=workout.intensity == "hard",
-                    long=workout.kind == "long",
+                    hard=workout.intensity == "hard" or big,
+                    long=workout.kind == "long" or big,
                 )
             )
+        self.target_run_hours = {
+            m: t.hours_by_sport.get("run", 0.0)
+            for m, t in horizon.planning_targets(current).items()
+        }
 
     def run_hours(self) -> dict[datetime.date, float]:
         """Returns planned run hours per week Monday."""
         out: dict[datetime.date, float] = collections.defaultdict(float)
+        out.update(self.target_run_hours)
         for day, sessions in self.days.items():
             for session in sessions:
                 if session.sport == "run":
@@ -391,6 +407,50 @@ def _drop_one_hard(
     return out
 
 
+def _merge_sketches(
+    specs: list[common.KeySessionSpec], target: plan.WeekTarget
+) -> tuple[
+    list[common.KeySessionSpec],
+    dict[tuple[str, str], list[datetime.date]],
+]:
+    """Folds a week target's key sessions into the block's specs.
+
+    A sketch overrides the duration of a matching spec, or is added
+    as a new one. Returns the specs and the sketched days by
+    (sport, kind).
+    """
+    out = list(specs)
+    days: dict[tuple[str, str], list[datetime.date]] = collections.defaultdict(
+        list
+    )
+    seen: dict[tuple[str, str], int] = collections.defaultdict(int)
+    for sketch in target.key_sessions:
+        if sketch.kind == "race":
+            continue
+        key = (sketch.sport, sketch.kind)
+        if sketch.day is not None:
+            days[key].append(sketch.day)
+        seen[key] += 1
+        match = next(
+            (i for i, s in enumerate(out) if (s.sport, s.kind) == key), None
+        )
+        update = {
+            "duration_min": min(480, sketch.duration_min),
+            "note": sketch.intensity,
+        }
+        if match is None:
+            out.append(
+                common.KeySessionSpec(
+                    sport=sketch.sport, kind=sketch.kind, **update
+                )
+            )
+        elif seen[key] == 1:
+            out[match] = out[match].model_copy(update=update)
+        elif seen[key] > out[match].count:
+            out[match] = out[match].model_copy(update={"count": seen[key]})
+    return out, dict(days)
+
+
 def _build_week(
     current: plan.Plan,
     calendar: _Calendar,
@@ -398,11 +458,18 @@ def _build_week(
     monday: datetime.date,
     sport_days: dict[common.Sport, list[datetime.date]],
     ctx: ops_common.OpContext,
+    target: plan.WeekTarget | None = None,
 ) -> list[proposal.Slot]:
     athlete = ctx.athlete
     index = blocks.week_index(block, monday)
     pattern = blocks.pattern_for(block, index)
-    specs = blocks.sessions_for_week(block, index, athlete.standing_sessions)
+    easing = horizon.load_factor(current, monday) < _EASE_DOWN
+    specs = blocks.sessions_for_week(
+        block,
+        index,
+        athlete.standing_sessions,
+        "down" if easing else None,
+    )
     hours = week_hours(current, block, monday, athlete)
     week = dates.week_dates(monday)
     race = next(
@@ -413,12 +480,30 @@ def _build_week(
         ),
         None,
     )
+    pinned: dict[tuple[str, str], list[datetime.date]] = {}
     if race is not None:
-        hours = {s: h * _RACE_VOLUME[race.priority] for s, h in hours.items()}
         specs = _drop_one_hard(specs, race.sport)
+    if target is not None:
+        hours = {
+            s: target.hours_by_sport.get(s, 0.0)
+            for s in ("bike", "run", "swim")
+        }
+        specs, pinned = _merge_sketches(specs, target)
+    elif race is not None:
+        hours = {s: h * _RACE_VOLUME[race.priority] for s, h in hours.items()}
+
+    locked_minutes: dict[str, int] = collections.defaultdict(int)
+    for workout in current.workouts:
+        if workout.locked and workout.date in week and not workout.missed:
+            locked_minutes[workout.sport] += workout.est_duration_min
+    for name in ("bike", "run", "swim"):
+        if name in hours and name in locked_minutes:
+            taken = locked_minutes[name] / 60.0
+            hours[name] = max(0.0, hours[name] - taken)
 
     full_run = len(sport_days.get("run", [])) == 7
-    if full_run and pattern in ("load", "test") and "run" in hours:
+    capped = pattern in ("load", "test")
+    if full_run and capped and "run" in hours:
         first = calendar.first_week() or monday
         base = rule_checks.run_baseline(
             calendar.run_hours(),
@@ -428,7 +513,8 @@ def _build_week(
         )
         if base > 0:
             cap = base * (1 + ctx.rules.run_increase_max_pct / 100.0)
-            hours["run"] = min(hours["run"], cap)
+            cap -= locked_minutes.get("run", 0) / 60.0
+            hours["run"] = max(0.0, min(hours["run"], cap))
 
     placed: list[tuple[datetime.date, _Session]] = []
 
@@ -437,9 +523,13 @@ def _build_week(
         prefs: tuple[str, ...] = (),
         fixed: datetime.date | None = None,
     ) -> None:
-        day = calendar.place(
-            session, sport_days.get(session.sport, []), prefs, fixed
-        )
+        allowed = sport_days.get(session.sport, [])
+        wanted = pinned.get((session.sport, session.kind), [])
+        if fixed is None and wanted and wanted[0] in allowed:
+            # The week target sketched this session on a day: prefer it.
+            name = dates.weekday_name(wanted.pop(0))
+            prefs = (name, *(p for p in prefs if p != name))
+        day = calendar.place(session, allowed, prefs, fixed)
         if day is not None:
             placed.append((day, session))
 
@@ -524,6 +614,7 @@ def build(
     current: plan.Plan,
     dirty: tuple[ops_common.DirtyRange, ...],
     ctx: ops_common.OpContext,
+    targets: dict[datetime.date, plan.WeekTarget] | None = None,
 ) -> list[proposal.Slot]:
     """Builds slots for every dirty date that lies inside a block.
 
@@ -535,17 +626,20 @@ def build(
         current: The plan after the operations, dirty ranges emptied.
         dirty: Ranges to rebuild.
         ctx: Profile, rules, library, season.
+        targets: Week targets to build whole weeks from, by Monday.
 
     Returns:
         Slots for the fill step, in date order.
     """
     if not dirty:
         return []
+    targets = targets or {}
     calendar = _Calendar(current, ctx.athlete)
     first = min(d.start for d in dirty)
     last = max(d.end for d in dirty)
     slots: list[proposal.Slot] = []
     for monday in dates.mondays_between(first, last):
+        calendar.target_run_hours.pop(monday, None)
         for block in current.blocks:
             sport_days: dict[common.Sport, list[datetime.date]] = {}
             for day in dates.week_dates(monday):
@@ -559,9 +653,56 @@ def build(
                         if day not in days:
                             days.append(day)
             if sport_days:
+                whole = all(len(d) == 7 for d in sport_days.values())
+                slots.extend(
+                    _build_week(
+                        current,
+                        calendar,
+                        block,
+                        monday,
+                        sport_days,
+                        ctx,
+                        targets.get(monday) if whole else None,
+                    )
+                )
+    return slots
+
+
+def outline_weeks(
+    current: plan.Plan,
+    mondays: list[datetime.date],
+    ctx: ops_common.OpContext,
+) -> dict[datetime.date, list[proposal.Slot]]:
+    """Lays out weeks as they would be built, without writing them.
+
+    The week-target step uses this to know each tier-2 week's natural
+    hours, session kinds and likely days.
+
+    Args:
+        current: The plan; the listed weeks hold no sessions but locks.
+        mondays: Weeks to lay out, in date order.
+        ctx: Profile, rules, library, season.
+
+    Returns:
+        The slots each week would get, by Monday.
+    """
+    calendar = _Calendar(current, ctx.athlete)
+    out: dict[datetime.date, list[proposal.Slot]] = {}
+    for monday in sorted(mondays):
+        calendar.target_run_hours.pop(monday, None)
+        slots: list[proposal.Slot] = []
+        for block in current.blocks:
+            days = [
+                d
+                for d in dates.week_dates(monday)
+                if block.start <= d <= block.end
+            ]
+            if days:
+                sport_days = {sport: list(days) for sport in common.SPORTS}
                 slots.extend(
                     _build_week(
                         current, calendar, block, monday, sport_days, ctx
                     )
                 )
-    return slots
+        out[monday] = slots
+    return out

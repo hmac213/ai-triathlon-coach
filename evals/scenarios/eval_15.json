@@ -1,0 +1,25 @@
+{
+  "id": 15,
+  "name": "v1.1 #5: sick for 10 days",
+  "today": "2027-01-14",
+  "setup": [
+    11
+  ],
+  "request": "I was sick and missed the last 10 days.",
+  "expect": "Next 2 weeks rewritten lighter; the next milestone's move or resize proposed as its own item needing approval.",
+  "offlineInterpretation": {
+    "reply": "Sorry to hear it. I have marked Jan 4-13 as missed and rewritten the next two weeks lighter: about 70% of normal load this week, 85% next, with the intensity turned down until you are clearly back.",
+    "summary": "Marks Jan 4-13 as missed and rewrites the next two weeks lighter, at about 70% and then 85% of normal load. The milestone ahead may need to shrink; that is listed separately.",
+    "operations": [
+      {
+        "op": "report_missed",
+        "start": "2027-01-04",
+        "end": "2027-01-13",
+        "easeBackWeeks": 2,
+        "easeBackFactor": 0.7,
+        "reason": "Illness",
+        "rationale": "Ten days missed through illness; ease back over two weeks."
+      }
+    ]
+  }
+}

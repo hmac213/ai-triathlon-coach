@@ -59,6 +59,7 @@ def build_workouts(
                 is_key_session=slot.is_key_session,
                 steps=answer.steps,
                 kind=slot.kind,
+                locked=slot.locked,
             )
             workouts.append(
                 stress.finalize(workout, ctx.athlete.thresholds, ctx.rules)
@@ -86,11 +87,16 @@ def build_workouts(
             workout_id=slot.id,
         )
         words = {
-            "title": answer.title,
+            "title": answer.title or slot.title,
             "purpose": answer.purpose,
             "description": answer.description,
         }
         workouts.append(
-            workout.model_copy(update={k: v for k, v in words.items() if v})
+            workout.model_copy(
+                update={
+                    **{k: v for k, v in words.items() if v},
+                    "locked": slot.locked,
+                }
+            )
         )
     return workouts, errors

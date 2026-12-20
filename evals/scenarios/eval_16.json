@@ -1,0 +1,21 @@
+{
+  "id": 16,
+  "name": "v1.1 #6: properties of any proposal",
+  "today": "2027-01-05",
+  "setup": [
+    11
+  ],
+  "request": "My FTP is now 250 W.",
+  "expect": "Summary of 3 sentences or fewer; only affected weeks in the preview; totals before and after for each; milestone changes listed separately. Checked for a request, a weekly roll and a profile change.",
+  "offlineInterpretation": {
+    "reply": "Noted: FTP 250 W, up from 240. Your bike targets are stored as a percentage of FTP, so every upcoming session now resolves to higher watts.",
+    "summary": "Records the new FTP of 250 W. Upcoming bike sessions keep their structure and resolve to higher power.",
+    "operations": [
+      {
+        "op": "set_thresholds",
+        "bikeFtpW": 250,
+        "rationale": "The athlete reported a new FTP."
+      }
+    ]
+  }
+}

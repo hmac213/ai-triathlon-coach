@@ -6,7 +6,8 @@ import json
 import os
 import pathlib
 
-from coach import library
+from coach import horizon, library
+from coach import horizon as horizon_lib
 from coach.llm import anthropic_backend, base, offline
 from coach.models import operations, profile
 
@@ -44,17 +45,33 @@ class Settings:
     backend: str
     llm: anthropic_backend.Settings
     max_fill_retries: int
+    horizon: horizon_lib.Horizon = horizon_lib.Horizon()
+    roll_weekday: int = 6
+    roll_hour: int = 18
+    roll_auto: bool = True
 
 
 def load_settings() -> Settings:
     """Loads `data/config.json`. `COACH_LLM` overrides the backend."""
     raw = json.loads((data_dir() / "config.json").read_text())
     llm = raw.get("llm", {})
+    tiers = raw.get("horizon", {})
+    roll = raw.get("roll", {})
+    weekdays = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+    auto = os.environ.get("COACH_AUTO_ROLL", "").lower()
     return Settings(
+        horizon=horizon.Horizon(
+            detail_weeks=tiers.get("detailWeeks", 2),
+            target_weeks=tiers.get("targetWeeks", 6),
+        ),
+        roll_weekday=weekdays.index(roll.get("weekday", "sun")),
+        roll_hour=roll.get("hour", 18),
+        roll_auto=roll.get("auto", True) if auto == "" else auto == "1",
         backend=os.environ.get("COACH_LLM", llm.get("backend", "auto")),
         llm=anthropic_backend.Settings(
             interpret_model=llm["interpretModel"],
             fill_model=llm["fillModel"],
+            sketch_model=llm.get("sketchModel", llm["fillModel"]),
             critic_model=llm["criticModel"],
             effort=llm.get("effort", "high"),
             max_tokens=llm.get("maxTokens", 32000),

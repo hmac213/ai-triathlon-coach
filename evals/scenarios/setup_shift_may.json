@@ -1,0 +1,21 @@
+{
+  "id": "shift_may",
+  "name": "Setup: an edit that tries to move a lock",
+  "today": "2027-04-05",
+  "setup": [],
+  "request": "Push everything from Apr 26 to May 2 back two days.",
+  "expect": "Used by eval 13 to show a later edit cannot move the lock; not scored.",
+  "offlineInterpretation": {
+    "reply": "Moved that week back two days. The ride with your dad is locked, so it stays on May 1.",
+    "summary": "Moves the week of Apr 26 back two days. The locked ride on May 1 stays where it is.",
+    "operations": [
+      {
+        "op": "shift",
+        "start": "2027-04-26",
+        "end": "2027-05-02",
+        "days": 2,
+        "rationale": "The athlete asked to push the week back."
+      }
+    ]
+  }
+}

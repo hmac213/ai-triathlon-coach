@@ -65,6 +65,7 @@ def sessions_for_week(
     block: plan.Block,
     index: int,
     standing: list[common.KeySessionSpec],
+    pattern: common.WeekPattern | None = None,
 ) -> list[common.KeySessionSpec]:
     """Returns the key sessions for one block week.
 
@@ -77,13 +78,16 @@ def sessions_for_week(
         block: The block.
         index: Zero-based week of the block.
         standing: The profile's standing weekly sessions.
+        pattern: Treat the week as this pattern instead of the
+            block's own, e.g. "down" while easing back from illness.
 
     Returns:
         The key session specs for the week, in placement order.
     """
-    pattern = pattern_for(block, index)
+    forced = pattern is not None
+    pattern = pattern or pattern_for(block, index)
     weekly = block.week_key_sessions
-    if weekly is not None and index < len(weekly):
+    if not forced and weekly is not None and index < len(weekly):
         specs = list(weekly[index])
     elif pattern == "load":
         specs = list(block.key_session_specs)
