@@ -4,17 +4,7 @@ import datetime
 
 from coach.models import common, plan, profile, proposal
 
-
-class StepView(common.CoachModel):
-    """One line of a workout's step list, with resolved targets."""
-
-    depth: int
-    is_repeat: bool = False
-    times: int | None = None
-    length: str = ""
-    target: str = ""
-    cadence: str | None = None
-    note: str | None = None
+StepView = plan.StepView
 
 
 class BarView(common.CoachModel):
@@ -44,6 +34,9 @@ class WorkoutChip(common.CoachModel):
     est_tss: float
     is_key_session: bool
     intensity: plan.Intensity
+    locked: bool = False
+    missed: bool = False
+    milestone_id: str | None = None
 
 
 class DayView(common.CoachModel):
@@ -52,6 +45,8 @@ class DayView(common.CoachModel):
     date: datetime.date
     workouts: list[WorkoutChip]
     races: list[profile.Race]
+    sketches: list[plan.KeySessionSketch] = []
+    milestones: list[plan.Milestone] = []
 
 
 class WeekView(common.CoachModel):
@@ -72,6 +67,10 @@ class WeekView(common.CoachModel):
     tsb: float | None = None
     ctl_ramp: float | None = None
     is_current: bool = False
+    tier: int = 1
+    week_type: common.WeekType | None = None
+    target: plan.WeekTarget | None = None
+    milestones: list[plan.Milestone] = []
 
 
 class PlanView(common.CoachModel):
@@ -85,6 +84,12 @@ class PlanView(common.CoachModel):
     weeks: list[WeekView]
     can_undo: bool
     llm_backend: str
+    milestones: list[plan.Milestone] = []
+    horizon_start: datetime.date | None = None
+    detail_weeks: int = 2
+    target_weeks: int = 6
+    roll_due: bool = False
+    pending_proposal_id: str | None = None
 
 
 class RequestBody(common.CoachModel):
@@ -97,6 +102,7 @@ class AcceptBody(common.CoachModel):
     """Accept a proposal; a reason is needed to override a FAIL."""
 
     override_reason: str = ""
+    approved_milestone_changes: list[str] = []
 
 
 class ResetBody(common.CoachModel):

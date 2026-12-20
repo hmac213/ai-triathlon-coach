@@ -1,6 +1,8 @@
 # Conventions for Claude Code
 
-`SPEC.md` is the source of truth for what this project does. `CONTEXT.md`
+`SPEC.md` is the source of truth for what this project does, with
+`SPEC_v1.1.md` layered on top (planning tiers, milestones, locks, weekly
+roll, diff menu). `CONTEXT.md`
 describes the athlete. `README.md` says how to run things.
 
 ## Rules
@@ -12,6 +14,9 @@ describes the athlete. `README.md` says how to run things.
 - Follow the Google Python Style Guide: type annotations on every function,
   Google-style docstrings (Args, Returns, Raises), 80-column lines, import
   modules rather than individual names, no mutable default arguments.
+- The coach never changes a locked workout, and never changes a milestone
+  without its own diff item. Tier-2 TSS targets come from code; the LLM
+  only writes hours, sketches and rationale.
 - Operations are pure functions with pytest unit tests.
 - Every LLM call returns JSON validated by a Pydantic model. Prompts live in
   `backend/coach/prompts`, not inline.

@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 import pydantic
 
-from coach.models import common, plan
+from coach.models import common, plan, profile
 
 
 class _Op(common.CoachModel):
@@ -138,6 +138,14 @@ class InsertWorkout(_Op):
     purpose: str | None = None
     description: str | None = None
     steps: list[plan.Step] | None = None
+    locked: bool = pydantic.Field(
+        default=False,
+        description=(
+            "True when the athlete fixes this session on this date, "
+            "e.g. a group ride or a local race. The coach then plans "
+            "around it and never changes it."
+        ),
+    )
 
 
 class DeleteWorkout(_Op):
@@ -200,6 +208,125 @@ class Regenerate(_Op):
     sports: list[common.Sport] | None = None
 
 
+class MilestoneDraft(common.CoachModel):
+    """A new milestone. Its block is the one covering its date."""
+
+    kind: plan.MilestoneKind
+    title: str
+    week_start: datetime.date = pydantic.Field(
+        description="Any date in the milestone's week."
+    )
+    day: datetime.date | None = pydantic.Field(
+        default=None,
+        description="Set for a single session; omit for a whole week.",
+    )
+    targets: plan.MilestoneTargets = plan.MilestoneTargets()
+    rationale: str = pydantic.Field(
+        description="Why it exists and what it proves."
+    )
+
+
+class AddMilestone(_Op):
+    """Pin a key week or session that the plan builds toward."""
+
+    op: Literal["add_milestone"] = "add_milestone"
+    milestone: MilestoneDraft
+
+
+class UpdateMilestone(_Op):
+    """Change a milestone's targets or words. Absent means unchanged."""
+
+    op: Literal["update_milestone"] = "update_milestone"
+    milestone_id: str
+    title: str | None = None
+    kind: plan.MilestoneKind | None = None
+    targets: plan.MilestoneTargets | None = pydantic.Field(
+        default=None,
+        description="Only the fields to change; the rest are kept.",
+    )
+    milestone_rationale: str | None = None
+
+
+class MoveMilestone(_Op):
+    """Move a milestone to another week (and day)."""
+
+    op: Literal["move_milestone"] = "move_milestone"
+    milestone_id: str
+    week_start: datetime.date = pydantic.Field(
+        description="Any date in the new week."
+    )
+    day: datetime.date | None = None
+
+
+class DeleteMilestone(_Op):
+    """Remove a milestone."""
+
+    op: Literal["delete_milestone"] = "delete_milestone"
+    milestone_id: str
+
+
+class LockWorkout(_Op):
+    """Lock an existing workout: fixed date and content from now on."""
+
+    op: Literal["lock_workout"] = "lock_workout"
+    workout_id: str
+
+
+class UnlockWorkout(_Op):
+    """Unlock a workout. Only when the athlete asks for it."""
+
+    op: Literal["unlock_workout"] = "unlock_workout"
+    workout_id: str
+
+
+class ReportMissed(_Op):
+    """Record training the athlete missed, and ease back afterwards."""
+
+    op: Literal["report_missed"] = "report_missed"
+    start: datetime.date
+    end: datetime.date
+    ease_back_weeks: int = pydantic.Field(
+        default=2,
+        ge=0,
+        le=4,
+        description="Weeks of reduced load after the missed range.",
+    )
+    ease_back_factor: float = pydantic.Field(
+        default=0.7,
+        gt=0.2,
+        le=1.0,
+        description=(
+            "Load in the first week back as a share of normal; later "
+            "weeks step back up to normal."
+        ),
+    )
+    reason: str = ""
+
+
+class SetThresholds(_Op):
+    """Record new threshold values, e.g. after an FTP test."""
+
+    op: Literal["set_thresholds"] = "set_thresholds"
+    bike_ftp_w: float | None = pydantic.Field(default=None, gt=50, lt=600)
+    run_threshold_pace_sec_per_mi: float | None = pydantic.Field(
+        default=None, gt=200, lt=1200
+    )
+    run_threshold_hr: int | None = None
+    max_hr: int | None = None
+    swim_css_sec_per_100m: float | None = pydantic.Field(
+        default=None, alias="swimCssSecPer100m", gt=50, lt=400
+    )
+
+    def merged(self, current: profile.Thresholds) -> profile.Thresholds:
+        """Returns `current` with this operation's values applied."""
+        changes = {
+            name: getattr(self, name)
+            for name in profile.Thresholds.model_fields
+            if getattr(self, name) is not None
+        }
+        return current.model_copy(update=changes)
+
+
 Operation = Annotated[
     InsertBlock
     | UpdateBlock
@@ -212,7 +339,15 @@ Operation = Annotated[
     | ModifyWorkout
     | ReweightOp
     | AddEmphasis
-    | Regenerate,
+    | Regenerate
+    | AddMilestone
+    | UpdateMilestone
+    | MoveMilestone
+    | DeleteMilestone
+    | LockWorkout
+    | UnlockWorkout
+    | ReportMissed
+    | SetThresholds,
     pydantic.Field(discriminator="op"),
 ]
 
@@ -225,5 +360,12 @@ class InterpretResult(common.CoachModel):
             "The coach's answer in plain words: what it proposes and "
             "why, or the recommendation when the athlete asks a question."
         )
+    )
+    summary: str = pydantic.Field(
+        default="",
+        description=(
+            "At most three plain sentences for the top of the diff: "
+            "what changes and why. Empty when nothing changes."
+        ),
     )
     operations: list[Operation] = []

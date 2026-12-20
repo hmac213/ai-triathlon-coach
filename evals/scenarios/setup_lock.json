@@ -1,0 +1,26 @@
+{
+  "id": "lock",
+  "name": "Setup: a locked group ride",
+  "today": "2026-12-28",
+  "setup": [
+    11
+  ],
+  "request": "Lock the Saturday group ride on Jan 23, 3 hours.",
+  "expect": "Setup step for the roll eval; not scored.",
+  "offlineInterpretation": {
+    "reply": "Locked a 3 h group ride on Saturday Jan 23. I will plan that week around it and will not change it.",
+    "summary": "Adds a locked 3 h group ride on Saturday Jan 23. The week target around it is rebuilt to fit.",
+    "operations": [
+      {
+        "op": "insert_workout",
+        "date": "2027-01-23",
+        "sport": "bike",
+        "kind": "long",
+        "durationMin": 180,
+        "title": "Group ride",
+        "locked": true,
+        "rationale": "A fixed group ride; the athlete locked it."
+      }
+    ]
+  }
+}

@@ -3,10 +3,20 @@
     "backend": "auto",
     "interpretModel": "claude-opus-5-5",
     "fillModel": "claude-opus-5-5",
+    "sketchModel": "claude-opus-5-5",
     "criticModel": "claude-opus-5-5",
     "effort": "high",
     "maxTokens": 32000,
     "refusalFallback": true
   },
-  "maxFillRetries": 3
+  "maxFillRetries": 3,
+  "horizon": {
+    "detailWeeks": 2,
+    "targetWeeks": 6
+  },
+  "roll": {
+    "weekday": "sun",
+    "hour": 18,
+    "auto": true
+  }
 }

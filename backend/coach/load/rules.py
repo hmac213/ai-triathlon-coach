@@ -7,8 +7,8 @@ a concern the critic must rule on.
 import collections
 import datetime
 
-from coach import blocks, dates
-from coach.load import fitness
+from coach import blocks, dates, horizon
+from coach.load import fitness, reach
 from coach.models import common, plan, profile, proposal
 
 CTL_RAMP = "ctl_ramp"
@@ -22,6 +22,9 @@ SESSIONS_PER_DAY = "sessions_per_day"
 AVAILABILITY = "availability"
 WEEKLY_HOURS = "weekly_hours"
 RACE_WEEK = "race_week"
+WEEK_TARGET = "week_target_mismatch"
+MILESTONE_UNREACHABLE = "milestone_unreachable"
+_TARGET_TOLERANCE = 0.10
 
 
 def _violation(
@@ -88,6 +91,7 @@ def find_violations(
     athlete: profile.AthleteProfile,
     rules: profile.RuleConfig,
     season: profile.Season | None = None,
+    promoted: frozenset[datetime.date] = frozenset(),
 ) -> list[proposal.Violation]:
     """Runs every hard rule over the plan.
 
@@ -96,14 +100,21 @@ def find_violations(
         athlete: The athlete profile.
         rules: Rule limits.
         season: The season, for race-week rules.
+        promoted: Mondays of weeks whose sessions were just written
+            from a week target; these are checked against the target.
 
     Returns:
         Every violation, before lifts and accepted exceptions.
     """
-    workouts = current.workouts
-    if not workouts:
-        return []
-    totals = fitness.weekly_totals(workouts, athlete)
+    workouts = [w for w in current.workouts if not w.missed]
+    targets = horizon.planning_targets(current)
+    totals = fitness.weekly_totals(workouts, athlete, targets)
+    out: list[proposal.Violation] = []
+    out.extend(_milestone_violations(current, totals, athlete, rules))
+    unreachable = {v.week_start for v in out}
+    out.extend(_target_violations(current, totals, promoted))
+    if not totals:
+        return out
     by_day: dict[datetime.date, list[plan.Workout]] = collections.defaultdict(
         list
     )
@@ -113,7 +124,6 @@ def find_violations(
     run_hours = {m: t.hours["run"] for m, t in totals.items()}
     seeded_run = athlete.current_fitness.weekly_hours.get("run", 0.0)
     races = season.races if season else []
-    out: list[proposal.Violation] = []
     streak = 0
     last_load_tss: float | None = None
 
@@ -121,11 +131,37 @@ def find_violations(
         week = totals[monday]
         days = dates.week_dates(monday)
         week_workouts = [w for d in days for w in by_day.get(d, [])]
+        block, pattern = blocks.pattern_on(current, monday)
+        if monday in targets:
+            ramp = week.ctl_ramp or 0.0
+            limit = rules.ctl_ramp_max_per_week
+            # An unreachable milestone week is already reported, with
+            # better numbers, by the milestone check.
+            if (
+                pattern == "load"
+                and ramp > limit + 0.05
+                and monday not in unreachable
+            ):
+                out.append(
+                    _violation(
+                        CTL_RAMP,
+                        monday,
+                        ramp,
+                        limit,
+                        ramp - limit,
+                        f"CTL ramp {ramp:.1f}/week from the week target, "
+                        f"limit {limit:g}, {_week_label(monday)}.",
+                    )
+                )
+            streak = 0 if pattern in ("down", "race") else streak + 1
+            out.extend(_spacing(monday, streak, rules))
+            if pattern == "load":
+                last_load_tss = week.tss
+            continue
         if not week_workouts:
             streak = 0
             last_load_tss = None
             continue
-        block, pattern = blocks.pattern_on(current, monday)
         full = block is None or (
             block.start <= monday and block.end >= days[-1]
         )
@@ -244,19 +280,7 @@ def find_violations(
             streak = 0
         else:
             streak += 1
-            if streak == rules.max_weeks_between_down_weeks + 1:
-                out.append(
-                    _violation(
-                        DOWN_WEEK_SPACING,
-                        monday,
-                        streak,
-                        rules.max_weeks_between_down_weeks,
-                        1,
-                        f"{streak} weeks in a row without a down week, "
-                        f"limit {rules.max_weeks_between_down_weeks}, "
-                        f"{label}.",
-                    )
-                )
+            out.extend(_spacing(monday, streak, rules))
 
         if full and last_load_tss and (pattern == "down" or race):
             ratio = week.tss / last_load_tss
@@ -282,7 +306,10 @@ def find_violations(
                     )
                 )
         if pattern == "load":
-            last_load_tss = week.tss
+            # A load week with missed days is no reference for the
+            # down week after it.
+            missed_days = horizon.disrupted(current, monday)
+            last_load_tss = None if missed_days else week.tss
 
         counts = {d: len(by_day.get(d, [])) for d in days}
         most = max(counts.values())
@@ -323,14 +350,67 @@ def find_violations(
                 )
             )
 
-        if pattern == "load" and full and block is not None:
+        # Hour targets describe a normal load week, not one with
+        # missed days or an ease-back after them.
+        eased = horizon.load_factor(current, monday) < 1.0 or any(
+            w.missed and w.date in days for w in current.workouts
+        )
+        if pattern == "load" and full and block is not None and not eased:
             for sport, (low, high) in athlete.weekly_hours_target.items():
                 out.extend(
                     _hours_violation(
                         monday, sport, week.hours[sport], low, high, rules
                     )
                 )
+    out.extend(_outline_spacing(current, max(totals), streak, rules))
     return out
+
+
+def _outline_spacing(
+    current: plan.Plan,
+    last: datetime.date,
+    streak: int,
+    rules: profile.RuleConfig,
+) -> list[proposal.Violation]:
+    """Checks down-week spacing in the weeks that are only outlined.
+
+    Weeks past the last session or target have no load to check, but
+    their blocks already say which weeks are down weeks.
+    """
+    out: list[proposal.Violation] = []
+    if not current.blocks:
+        return out
+    end = max(b.end for b in current.blocks)
+    monday = dates.add_days(last, 7)
+    while monday <= end:
+        block, pattern = blocks.pattern_on(current, monday)
+        if block is None or pattern in ("down", "race"):
+            streak = 0
+        else:
+            streak += 1
+            out.extend(_spacing(monday, streak, rules))
+        monday = dates.add_days(monday, 7)
+    return out
+
+
+def _spacing(
+    monday: datetime.date, streak: int, rules: profile.RuleConfig
+) -> list[proposal.Violation]:
+    """Reports the week that makes a run of load weeks one too long."""
+    limit = rules.max_weeks_between_down_weeks
+    if streak != limit + 1:
+        return []
+    return [
+        _violation(
+            DOWN_WEEK_SPACING,
+            monday,
+            streak,
+            limit,
+            1,
+            f"{streak} weeks in a row without a down week, limit "
+            f"{limit}, {_week_label(monday)}.",
+        )
+    ]
 
 
 def _hours_violation(
@@ -359,6 +439,103 @@ def _hours_violation(
     ]
 
 
+def _target_violations(
+    current: plan.Plan,
+    totals: dict[datetime.date, fitness.WeekTotals],
+    promoted: frozenset[datetime.date],
+) -> list[proposal.Violation]:
+    """Checks just-written weeks against the targets they came from."""
+    out = []
+    for monday in sorted(promoted):
+        target = current.target_for(monday)
+        week = totals.get(monday)
+        if target is None or week is None or target.tss_target <= 0:
+            continue
+        label = _week_label(monday)
+        share = week.tss / target.tss_target - 1.0
+        if abs(share) > _TARGET_TOLERANCE + 0.005:
+            out.append(
+                _violation(
+                    WEEK_TARGET,
+                    monday,
+                    week.tss,
+                    target.tss_target,
+                    abs(share) - _TARGET_TOLERANCE,
+                    f"Sessions add up to {week.tss:.0f} TSS, "
+                    f"{share * 100:+.0f}% against the week target of "
+                    f"{target.tss_target}, allowed +/-10%, {label}.",
+                    suffix=":tss",
+                )
+            )
+        sunday = dates.add_days(monday, 6)
+        have = {
+            (w.sport, w.kind)
+            for w in current.workouts
+            if monday <= w.date <= sunday and not w.missed
+        }
+        missing = [
+            k for k in target.key_sessions if (k.sport, k.kind) not in have
+        ]
+        if missing:
+            names = ", ".join(k.title or f"{k.sport} {k.kind}" for k in missing)
+            out.append(
+                _violation(
+                    WEEK_TARGET,
+                    monday,
+                    len(missing),
+                    0,
+                    len(missing),
+                    f"The week target's key session(s) are missing: "
+                    f"{names}, {label}.",
+                    suffix=":key",
+                )
+            )
+    return out
+
+
+def _milestone_violations(
+    current: plan.Plan,
+    totals: dict[datetime.date, fitness.WeekTotals],
+    athlete: profile.AthleteProfile,
+    rules: profile.RuleConfig,
+) -> list[proposal.Violation]:
+    """Checks that every future whole-week milestone can be reached."""
+    out = []
+    start = current.horizon_start
+    for milestone in current.milestones:
+        if start is not None and milestone.week_start < start:
+            continue
+        found = reach.project(current, totals, milestone, athlete, rules)
+        if found is None or found.reachable:
+            continue
+        need, most = found.required_tss, found.projected_tss
+        hours = (
+            f" ({found.required_hours:.1f} h)" if found.required_hours else ""
+        )
+        message = (
+            f"{milestone.title} needs about {need:.0f} TSS{hours}. The "
+            f"most the plan can reach by the "
+            f"{_week_label(milestone.week_start)} inside the CTL ramp "
+            f"limit of {rules.ctl_ramp_max_per_week:g}/week is about "
+            f"{most:.0f} TSS (~{most / reach.TSS_PER_HOUR:.1f} h), from a "
+            f"projected CTL of {found.ctl_before:.0f}."
+        )
+        key = f"{MILESTONE_UNREACHABLE}:{milestone.id}"
+        out.append(
+            proposal.Violation(
+                id=key,
+                rule=MILESTONE_UNREACHABLE,
+                key=key,
+                week_start=milestone.week_start,
+                value=round(need),
+                limit=round(most),
+                excess=round((need - most) / most, 3),
+                message=message,
+            )
+        )
+    return out
+
+
 def _lifted(
     violation: proposal.Violation, lifts: list[profile.RuleLift]
 ) -> bool:
@@ -379,6 +556,7 @@ def check(
     athlete: profile.AthleteProfile,
     rules: profile.RuleConfig,
     season: profile.Season | None = None,
+    promoted: frozenset[datetime.date] = frozenset(),
 ) -> list[proposal.Violation]:
     """Returns the violations that still need a ruling.
 
@@ -390,13 +568,15 @@ def check(
         athlete: The athlete profile.
         rules: Rule limits and lifts.
         season: The season, for race-week rules.
+        promoted: Mondays of weeks just written from a week target.
 
     Returns:
         Open violations, ordered by week.
     """
     accepted = {e.key: e.excess for e in current.exceptions}
     out = []
-    for violation in find_violations(current, athlete, rules, season):
+    found = find_violations(current, athlete, rules, season, promoted)
+    for violation in found:
         if _lifted(violation, rules.lifts):
             continue
         prior = accepted.get(violation.key)

@@ -54,6 +54,8 @@ export function WorkoutPanel({ detail, onClose }: { detail: WorkoutDetail; onClo
         <span><b>{Math.round(workout.estTss ?? 0)}</b> TSS</span>
         <span><b>{workout.intensity}</b></span>
         {workout.isKeySession && <span><b>key session</b></span>}
+        {workout.locked && <span><b>🔒 locked</b></span>}
+        {workout.missed && <span><b>missed</b></span>}
       </div>
       <h3>Purpose</h3>
       <p>{workout.purpose}</p>
@@ -77,7 +79,11 @@ export function WorkoutPanel({ detail, onClose }: { detail: WorkoutDetail; onClo
           </li>
         ))}
       </ol>
-      <p className="muted small">Read-only in v1.0. Ask the coach below to change it.</p>
+      <p className="muted small">
+        {workout.locked
+          ? "Locked: the coach plans around it and cannot move or change it. Ask below to unlock it."
+          : "Ask the coach below to change it, or to lock it in place."}
+      </p>
     </section>
   );
 }

@@ -12,6 +12,7 @@ import re
 
 from coach import blocks, dates
 from coach.llm import base
+from coach.load import fitness, reach
 from coach.load import rules as rule_checks
 from coach.models import operations, plan, proposal
 from coach.ops import common as ops_common
@@ -59,7 +60,25 @@ class OfflineBackend:
                 "work. Set ANTHROPIC_API_KEY (or COACH_LLM=anthropic) to "
                 "use the real coach."
             )
+        found = _resolve_milestones(found, data.plan)
+        if "{peak_week}" in found.reply:
+            text = found.reply.replace("{peak_week}", _describe_peak(data.plan))
+            return found.model_copy(update={"reply": text, "summary": text})
         return found
+
+    def sketch(self, data: base.SketchInput) -> proposal.SketchResult:
+        """Returns code's drafts unchanged."""
+        return proposal.SketchResult(
+            weeks=[
+                proposal.SketchedWeek(
+                    week_start=d.week_start,
+                    hours_by_sport=d.hours_by_sport,
+                    key_sessions=d.key_sessions,
+                    rationale=d.rationale,
+                )
+                for d in data.drafts
+            ]
+        )
 
     def fill(self, data: base.FillInput) -> proposal.FillResult:
         """Picks a library workout for each slot, rotating variants."""
@@ -104,6 +123,7 @@ class OfflineBackend:
         """Rules on each violation with a fixed, explainable policy."""
         rulings = [_rule(v, data) for v in data.violations]
         notes = _notes(data)
+        suggestions = _suggestions(data)
         fails = sum(1 for r in rulings if r.ruling == "FAIL")
         summary = (
             f"{len(rulings)} rule violation(s): {fails} not acceptable."
@@ -111,7 +131,10 @@ class OfflineBackend:
             else "No rule violations."
         )
         return proposal.CriticResult(
-            rulings=rulings, notes=notes, summary=summary
+            rulings=rulings,
+            notes=notes,
+            summary=summary,
+            milestone_suggestions=suggestions,
         )
 
 
@@ -157,6 +180,26 @@ def _rule(
             violation_id=violation.id, ruling=kind, reason=reason
         )
 
+    if violation.rule == rule_checks.MILESTONE_UNREACHABLE:
+        return ruling(
+            "FAIL",
+            f"{violation.message} Getting there would mean ramping "
+            "faster than the limit that protects against the overuse "
+            "injuries in the profile. A smaller target is proposed "
+            "below; approve it, or override with a reason.",
+        )
+    if violation.rule == rule_checks.WEEK_TARGET:
+        if violation.key.endswith(":tss") and violation.excess <= 0.10:
+            return ruling(
+                "EXCEPTION",
+                "The sessions land within 20% of the week target, which "
+                "is close enough for the week to do its job.",
+            )
+        return ruling(
+            "FAIL",
+            f"{violation.message} The week was promised by its target "
+            "and the sessions do not deliver it.",
+        )
     if explicit:
         titles = ", ".join(w.title for w in explicit)
         return ruling(
@@ -178,6 +221,28 @@ def _rule(
                 "EXCEPTION",
                 f"You asked to change {sport} volume for these dates, "
                 "so the weekly hours target does not apply here.",
+            )
+        if sport == "run" and violation.value < violation.limit:
+            cap = _run_cap(after, monday, data)
+            if violation.value >= cap - 0.3:
+                return ruling(
+                    "EXCEPTION",
+                    f"Running is coming back from lighter weeks and is "
+                    f"held to the {data.rules.run_increase_max_pct:g}% "
+                    "weekly increase, so it sits under the usual range "
+                    "for now. That is the hip-protecting rule doing its "
+                    "job.",
+                )
+        if violation.value < violation.limit and _at_ramp_limit(
+            after, monday, data
+        ):
+            return ruling(
+                "EXCEPTION",
+                f"This week already raises fitness about as fast as the "
+                f"limit of {data.rules.ctl_ramp_max_per_week:g} CTL per "
+                f"week allows, so {sport} hours sit under the usual "
+                "range. More hours here would trade one rule for a "
+                "riskier one.",
             )
         neutral = ops_common.neutral_emphasis(data.athlete)
         if block is not None and sport in neutral and neutral[sport] > 0:
@@ -212,6 +277,30 @@ def _rule(
         f"{violation.message} Nothing in the request or the block design "
         "justifies it.",
     )
+
+
+def _at_ramp_limit(
+    after: plan.Plan, monday: datetime.date, data: base.CriticInput
+) -> bool:
+    """Returns whether a week's CTL ramp is within 1 of the limit."""
+    week = fitness.plan_totals(after, data.athlete).get(monday)
+    ramp = (week.ctl_ramp if week else None) or 0.0
+    return ramp >= data.rules.ctl_ramp_max_per_week - 1.0
+
+
+def _run_cap(
+    after: plan.Plan, monday: datetime.date, data: base.CriticInput
+) -> float:
+    """Returns the run hours the run-increase rule allows in a week."""
+    totals = fitness.plan_totals(after, data.athlete)
+    run_hours = {m: t.hours["run"] for m, t in totals.items()}
+    base_hours = rule_checks.run_baseline(
+        run_hours,
+        monday,
+        min(run_hours) if run_hours else monday,
+        data.athlete.current_fitness.weekly_hours.get("run", 0.0),
+    )
+    return base_hours * (1 + data.rules.run_increase_max_pct / 100.0)
 
 
 def _notes(data: base.CriticInput) -> list[proposal.CriticNote]:
@@ -271,3 +360,120 @@ def _reweight_notes(
             ),
         )
     ]
+
+
+def _resolve_milestones(
+    found: operations.InterpretResult, current: plan.Plan
+) -> operations.InterpretResult:
+    """Swaps `@kind` placeholders for the id of that kind's milestone.
+
+    Scripts are written before milestone ids exist, so they name a
+    milestone by its kind.
+    """
+    by_kind: dict[str, str] = {
+        m.kind: m.id for m in reversed(current.milestones)
+    }
+    out: list[operations.Operation] = []
+    for op in found.operations:
+        ref = getattr(op, "milestone_id", "")
+        if ref.startswith("@"):
+            real = by_kind.get(ref[1:])
+            if real is None:
+                raise base.LlmError(f"the plan has no {ref[1:]} milestone")
+            op = op.model_copy(update={"milestone_id": real})
+        out.append(op)
+    return found.model_copy(update={"operations": out})
+
+
+def _describe_peak(current: plan.Plan) -> str:
+    """Describes the peak-week milestone from its targets alone."""
+    peak = next((m for m in current.milestones if m.kind == "peak_week"), None)
+    if peak is None:
+        return "There is no peak-week milestone in the plan yet."
+    targets = peak.targets
+    parts = [f"{peak.title} is the week of {peak.week_start.isoformat()}"]
+    if targets.hours_by_sport:
+        total = sum(targets.hours_by_sport.values())
+        split = ", ".join(
+            f"{sport} {hours:g} h"
+            for sport, hours in targets.hours_by_sport.items()
+        )
+        parts.append(f"about {total:g} hours ({split})")
+    if targets.tss:
+        parts.append(f"about {targets.tss} TSS")
+    text = ", ".join(parts) + "."
+    if targets.practice:
+        text += " Practice: " + ", ".join(targets.practice) + "."
+    return (
+        f"{text} {peak.rationale} The sessions are written two weeks "
+        "out, so this is the target, not the schedule."
+    )
+
+
+def _scaled(
+    targets: plan.MilestoneTargets, factor: float
+) -> plan.MilestoneTargets:
+    update: dict[str, object] = {}
+    if targets.hours_by_sport:
+        update["hours_by_sport"] = {
+            sport: round(hours * factor * 2) / 2
+            for sport, hours in targets.hours_by_sport.items()
+        }
+    if targets.tss:
+        update["tss"] = round(targets.tss * factor)
+    return plan.MilestoneTargets.model_validate(update)
+
+
+def _suggestions(
+    data: base.CriticInput,
+) -> list[proposal.MilestoneSuggestion]:
+    """Proposes smaller milestones where the plan cannot reach them."""
+    out = []
+    after = data.plan_after
+    by_id = {m.id: m for m in after.milestones}
+    for violation in data.violations:
+        if violation.rule != rule_checks.MILESTONE_UNREACHABLE:
+            continue
+        milestone = by_id.get(violation.key.split(":", 1)[1])
+        if milestone is None or violation.value <= 0:
+            continue
+        factor = 0.97 * violation.limit / violation.value
+        out.append(
+            proposal.MilestoneSuggestion(
+                milestone_id=milestone.id,
+                targets=_scaled(milestone.targets, factor),
+                reason=(
+                    f"About {violation.limit:.0f} TSS is the most the "
+                    "plan can reach by then inside the CTL ramp limit, "
+                    "so the target is sized to that."
+                ),
+            )
+        )
+    missed = [
+        op for op in data.operations if isinstance(op, operations.ReportMissed)
+    ]
+    if missed and not out:
+        upcoming = [
+            m
+            for m in after.milestones
+            if m.race_name is None
+            and m.week_start > missed[-1].end
+            and (m.targets.hours_by_sport or m.targets.tss)
+            and reach.required_tss(m) is not None
+        ]
+        if upcoming:
+            nearest = min(upcoming, key=lambda m: m.week_start)
+            days = (missed[-1].end - missed[-1].start).days + 1
+            out.append(
+                proposal.MilestoneSuggestion(
+                    milestone_id=nearest.id,
+                    targets=_scaled(nearest.targets, 0.93),
+                    reason=(
+                        f"{days} days off cost some fitness, and the "
+                        "weeks back are lighter. Trimming "
+                        f"{nearest.title} by about 7% keeps the build "
+                        "toward it inside the ramp limit."
+                    ),
+                )
+            )
+    return out

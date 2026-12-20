@@ -2,6 +2,10 @@
   "id": "build",
   "name": "Setup: 70.3 build after the VO2 block",
   "today": "2027-01-25",
+  "horizon": {
+    "detailWeeks": 60,
+    "targetWeeks": 60
+  },
   "setup": [
     1
   ],

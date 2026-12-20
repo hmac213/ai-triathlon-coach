@@ -1,6 +1,11 @@
 """The FastAPI app. JSON over HTTP, run locally."""
 
+import asyncio
+import contextlib
+import datetime
 import functools
+import logging
+from collections.abc import AsyncIterator
 
 import fastapi
 
@@ -12,7 +17,8 @@ from coach.ops import common as ops_common
 from coach.pipeline import runner
 from coach.storage import db
 
-app = fastapi.FastAPI(title="AI Triathlon Coach", version="1.0.0")
+_ROLL_CHECK_SEC = 60
+_log = logging.getLogger(__name__)
 
 
 @functools.cache
@@ -26,8 +32,44 @@ def get_service() -> service_lib.CoachService:
         library=config.load_library(),
         backend=config.make_backend(settings),
         max_fill_retries=settings.max_fill_retries,
+        horizon=settings.horizon,
     )
-    return service_lib.CoachService(db.Store(config.db_url()), deps)
+    return service_lib.CoachService(db.Store(config.db_url()), deps, settings)
+
+
+def _now() -> datetime.datetime:
+    """Returns the current time on the (possibly overridden) date."""
+    clock = datetime.datetime.now().time()
+    return datetime.datetime.combine(config.today(), clock)
+
+
+async def _roll_loop() -> None:
+    """Runs the weekly roll when it comes due, while the app is up."""
+    while True:
+        try:
+            made = await asyncio.to_thread(get_service().auto_roll, _now())
+            if made is not None:
+                _log.info("weekly roll proposed: %s", made.id)
+        except Exception:  # noqa: BLE001 - never let the loop die
+            _log.exception("weekly roll failed; will retry")
+            await asyncio.sleep(_ROLL_CHECK_SEC * 30)
+        await asyncio.sleep(_ROLL_CHECK_SEC)
+
+
+@contextlib.asynccontextmanager
+async def _lifespan(api: fastapi.FastAPI) -> AsyncIterator[None]:
+    del api
+    task = None
+    if config.load_settings().roll_auto:
+        task = asyncio.create_task(_roll_loop())
+    yield
+    if task is not None:
+        task.cancel()
+
+
+app = fastapi.FastAPI(
+    title="AI Triathlon Coach", version="1.1.0", lifespan=_lifespan
+)
 
 
 Service = fastapi.Depends(get_service)
@@ -63,7 +105,7 @@ def get_plan(
     service: service_lib.CoachService = Service,
 ) -> views.PlanView:
     """Returns the calendar for the whole season."""
-    return service.plan_view(config.today())
+    return service.plan_view(config.today(), _now())
 
 
 @app.get("/api/workouts/{workout_id}", operation_id="getWorkout")
@@ -84,6 +126,22 @@ def submit_request(
     return service.submit(body.text.strip(), config.today())
 
 
+@app.post("/api/roll", operation_id="rollNow")
+def roll_now(
+    service: service_lib.CoachService = Service,
+) -> proposal.Proposal:
+    """Runs the weekly roll now and returns it as a proposal."""
+    return service.roll(config.today())
+
+
+@app.get("/api/proposals/{proposal_id}", operation_id="getProposal")
+def get_proposal(
+    proposal_id: str, service: service_lib.CoachService = Service
+) -> proposal.Proposal:
+    """Returns a stored proposal, e.g. a roll that ran on schedule."""
+    return service.find_proposal(proposal_id)
+
+
 @app.post("/api/proposals/{proposal_id}/accept", operation_id="acceptProposal")
 def accept_proposal(
     proposal_id: str,
@@ -92,7 +150,11 @@ def accept_proposal(
 ) -> proposal.Proposal:
     """Accepts a proposal, with an override reason if a FAIL stands."""
     try:
-        return service.accept(proposal_id, body.override_reason)
+        return service.accept(
+            proposal_id,
+            body.override_reason,
+            body.approved_milestone_changes,
+        )
     except ValueError as err:
         raise fastapi.HTTPException(400, str(err)) from err
 

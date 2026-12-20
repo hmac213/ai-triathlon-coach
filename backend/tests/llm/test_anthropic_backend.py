@@ -6,6 +6,7 @@ import types
 
 import pytest
 
+from coach import horizon
 from coach.llm import anthropic_backend, base
 from coach.models import proposal
 
@@ -127,3 +128,46 @@ def test_interpret_and_critic_payloads_build(deps, state, loaded):
     )
     assert review.rulings == []
     assert '"weeksAfter"' in client.calls[1]["messages"][0]["content"]
+
+
+def test_sketch_call_is_validated_and_shaped(deps, state):
+    drafts = horizon.convert(
+        state.plan, D(2027, 1, 4), horizon.Horizon(), deps.season
+    ).week_targets
+    week = drafts[0]
+    good = {
+        "weeks": [
+            {
+                "weekStart": week.week_start.isoformat(),
+                "hoursBySport": week.hours_by_sport,
+                "keySessions": [
+                    {
+                        "sport": "bike",
+                        "kind": "vo2",
+                        "durationMin": 75,
+                        "intensity": "5x4 min at 115% FTP",
+                    }
+                ],
+                "rationale": "Down week to absorb the overload.",
+            }
+        ]
+    }
+    client = _FakeClient([good])
+    backend = anthropic_backend.AnthropicBackend(
+        anthropic_backend.Settings(), client
+    )
+    result = backend.sketch(
+        base.SketchInput(
+            request="Weekly roll",
+            athlete=deps.athlete,
+            season=deps.season,
+            drafts=[week],
+            plan=state.plan,
+            library=deps.library,
+        )
+    )
+    assert result.weeks[0].key_sessions[0].duration_min == 75
+    call = client.calls[0]
+    assert call["tools"][0]["name"] == "write_week_targets"
+    assert "tssTarget" in call["messages"][0]["content"]
+    assert "week target" in call["system"].lower()

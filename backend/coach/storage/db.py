@@ -79,6 +79,16 @@ class Store:
                 item.plan_after = plan.Plan.model_validate_json(row.plan_after)
             return item
 
+    def pending_proposals(self) -> list[proposal.Proposal]:
+        """Returns proposals still waiting for the athlete, oldest first."""
+        with orm.Session(self._engine) as session:
+            rows = session.scalars(sqlalchemy.select(_ProposalRow)).all()
+            items = [
+                proposal.Proposal.model_validate_json(r.body) for r in rows
+            ]
+        waiting = [i for i in items if i.status in ("pending", "failed")]
+        return sorted(waiting, key=lambda i: i.created_at)
+
     def add_patch(
         self, patch: proposal.Patch, before: proposal.State
     ) -> proposal.Patch:

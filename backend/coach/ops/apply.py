@@ -4,7 +4,13 @@ from collections.abc import Callable
 from typing import Any
 
 from coach.models import operations, plan, proposal
-from coach.ops import block_ops, common, range_ops, workout_ops
+from coach.ops import (
+    block_ops,
+    common,
+    milestone_ops,
+    range_ops,
+    workout_ops,
+)
 
 _HANDLERS: dict[str, Callable[[plan.Plan, Any, common.OpContext], Any]] = {
     "insert_block": block_ops.insert_block,
@@ -19,6 +25,14 @@ _HANDLERS: dict[str, Callable[[plan.Plan, Any, common.OpContext], Any]] = {
     "reweight": range_ops.reweight,
     "add_emphasis": range_ops.add_emphasis,
     "regenerate": range_ops.regenerate,
+    "add_milestone": milestone_ops.add_milestone,
+    "update_milestone": milestone_ops.update_milestone,
+    "move_milestone": milestone_ops.move_milestone,
+    "delete_milestone": milestone_ops.delete_milestone,
+    "lock_workout": workout_ops.lock_workout,
+    "unlock_workout": workout_ops.unlock_workout,
+    "report_missed": range_ops.report_missed,
+    "set_thresholds": range_ops.set_thresholds,
 }
 
 

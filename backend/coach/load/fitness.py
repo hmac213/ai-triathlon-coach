@@ -4,7 +4,7 @@ import collections
 import dataclasses
 import datetime
 
-from coach import dates
+from coach import dates, horizon
 from coach.models import common, plan, profile
 
 CTL_DAYS = 42.0
@@ -37,6 +37,7 @@ class WeekTotals:
     ctl: float | None = None
     tsb: float | None = None
     ctl_ramp: float | None = None
+    from_target: bool = False
 
 
 def step_load(ctl: float, atl: float, tss: float) -> tuple[float, float]:
@@ -50,7 +51,8 @@ def daily_tss(workouts: list[plan.Workout]) -> dict[datetime.date, float]:
     """Sums planned TSS per day."""
     out: dict[datetime.date, float] = collections.defaultdict(float)
     for workout in workouts:
-        out[workout.date] += workout.est_tss
+        if not workout.missed:
+            out[workout.date] += workout.est_tss
     return dict(out)
 
 
@@ -58,24 +60,33 @@ def daily_load(
     workouts: list[plan.Workout],
     seed_ctl: float,
     end: datetime.date | None = None,
+    targets: dict[datetime.date, plan.WeekTarget] | None = None,
 ) -> dict[datetime.date, DayLoad]:
-    """Computes the daily CTL/ATL series over the planned workouts.
+    """Computes the daily CTL/ATL series over the planned load.
 
-    The series starts on the Monday of the first planned workout, seeded
+    The series starts on the Monday of the first planned week, seeded
     with `seed_ctl` for both CTL and ATL, and runs to the Sunday of the
-    last planned week (or `end` if later).
+    last planned week (or `end` if later). A week target spreads its
+    TSS evenly over the week, less any locked sessions already there.
 
     Args:
         workouts: Finalized planned workouts.
         seed_ctl: Hand-seeded fitness at the start of the plan.
         end: Optional date to extend the series to.
+        targets: Week targets standing in for sessions, by Monday.
 
     Returns:
         A map from date to the load state at the end of that day.
     """
-    if not workouts:
+    per_day = collections.defaultdict(float, daily_tss(workouts))
+    for monday, target in (targets or {}).items():
+        week = dates.week_dates(monday)
+        fixed = sum(per_day.get(d, 0.0) for d in week)
+        spread = max(0.0, target.tss_target - fixed) / 7.0
+        for day in week:
+            per_day[day] += spread
+    if not per_day:
         return {}
-    per_day = daily_tss(workouts)
     start = dates.monday_of(min(per_day))
     last = dates.add_days(dates.monday_of(max(per_day)), 6)
     if end is not None and end > last:
@@ -90,18 +101,24 @@ def daily_load(
 
 
 def weekly_totals(
-    workouts: list[plan.Workout], athlete: profile.AthleteProfile
+    workouts: list[plan.Workout],
+    athlete: profile.AthleteProfile,
+    targets: dict[datetime.date, plan.WeekTarget] | None = None,
 ) -> dict[datetime.date, WeekTotals]:
     """Computes hours per sport, TSS, hard sessions, CTL, TSB per week.
 
     Args:
         workouts: Finalized planned workouts.
         athlete: The profile, for the seed CTL.
+        targets: Week targets standing in for sessions, by Monday. Such
+            a week reports the target's hours and TSS.
 
     Returns:
         A map from week Monday to totals, for every week in the series.
     """
-    load = daily_load(workouts, athlete.current_fitness.ctl)
+    targets = targets or {}
+    workouts = [w for w in workouts if not w.missed]
+    load = daily_load(workouts, athlete.current_fitness.ctl, targets=targets)
     out: dict[datetime.date, WeekTotals] = {}
     for day in load:
         monday = dates.monday_of(day)
@@ -118,6 +135,14 @@ def weekly_totals(
         week.tss += workout.est_tss
         if workout.intensity == "hard":
             week.hard_sessions += 1
+    for monday, target in targets.items():
+        week = out[monday]
+        week.from_target = True
+        week.tss = max(week.tss, float(target.tss_target))
+        for sport in common.SPORTS:
+            week.hours[sport] = max(
+                week.hours[sport], target.hours_by_sport.get(sport, 0.0)
+            )
     previous = athlete.current_fitness.ctl
     for monday in sorted(out):
         sunday = load[dates.add_days(monday, 6)]
@@ -127,3 +152,22 @@ def weekly_totals(
         week.ctl_ramp = sunday.ctl - previous
         previous = sunday.ctl
     return out
+
+
+def plan_totals(
+    current: plan.Plan, athlete: profile.AthleteProfile
+) -> dict[datetime.date, WeekTotals]:
+    """Weekly totals over the whole plan: sessions and week targets."""
+    return weekly_totals(
+        current.workouts, athlete, horizon.planning_targets(current)
+    )
+
+
+def week_gain() -> float:
+    """Returns the share of a CTL gap that one week of load closes."""
+    return 1.0 - (1.0 - 1.0 / CTL_DAYS) ** 7
+
+
+def max_week_tss(ctl: float, ramp_limit: float) -> float:
+    """Returns the weekly TSS that raises CTL by exactly `ramp_limit`."""
+    return 7.0 * (ctl + ramp_limit / week_gain())
