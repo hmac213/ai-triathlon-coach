@@ -64,6 +64,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/roll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Roll Now
+         * @description Runs the weekly roll now and returns it as a proposal.
+         */
+        post: operations["rollNow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/proposals/{proposal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Proposal
+         * @description Returns a stored proposal, e.g. a roll that ran on schedule.
+         */
+        get: operations["getProposal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/proposals/{proposal_id}/accept": {
         parameters: {
             query?: never;
@@ -178,6 +218,11 @@ export interface components {
              * @default
              */
             overrideReason: string;
+            /**
+             * Approvedmilestonechanges
+             * @default []
+             */
+            approvedMilestoneChanges: string[];
         };
         /**
          * AcceptedException
@@ -235,6 +280,23 @@ export interface components {
              * @default 1
              */
             sessionsPerWeek: number;
+        };
+        /**
+         * AddMilestone
+         * @description Pin a key week or session that the plan builds toward.
+         */
+        AddMilestone: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "add_milestone";
+            milestone: components["schemas"]["MilestoneDraft"];
         };
         /**
          * BarView
@@ -459,6 +521,16 @@ export interface components {
             workouts: components["schemas"]["WorkoutChip"][];
             /** Races */
             races: components["schemas"]["Race"][];
+            /**
+             * Sketches
+             * @default []
+             */
+            sketches: components["schemas"]["KeySessionSketch"][];
+            /**
+             * Milestones
+             * @default []
+             */
+            milestones: components["schemas"]["Milestone"][];
         };
         /**
          * DeleteBlock
@@ -477,6 +549,24 @@ export interface components {
             op: "delete_block";
             /** Blockid */
             blockId: string;
+        };
+        /**
+         * DeleteMilestone
+         * @description Remove a milestone.
+         */
+        DeleteMilestone: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "delete_milestone";
+            /** Milestoneid */
+            milestoneId: string;
         };
         /**
          * DeleteWorkout
@@ -660,6 +750,12 @@ export interface components {
             description?: string | null;
             /** Steps */
             steps?: (components["schemas"]["IntervalStep"] | components["schemas"]["RepeatStep"])[] | null;
+            /**
+             * Locked
+             * @description True when the athlete fixes this session on this date, e.g. a group ride or a local race. The coach then plans around it and never changes it.
+             * @default false
+             */
+            locked: boolean;
         };
         /**
          * IntervalStep
@@ -683,6 +779,42 @@ export interface components {
             ] | null;
             /** Note */
             note?: string | null;
+        };
+        /**
+         * KeySessionSketch
+         * @description A key session described without intervals.
+         *
+         *     Attributes:
+         *         sport: The sport.
+         *         kind: A library kind where one fits (e.g. "vo2", "long"), so
+         *             the session can be written later; free text otherwise.
+         *         duration_min: Planned duration.
+         *         intensity: Plain words, e.g. "Z2" or "5x4 min at 115-120% FTP".
+         *         milestone_id: The milestone this session is, if any.
+         *         title: A short label for the calendar.
+         *         day: The likely day; the session may move when it is written.
+         */
+        KeySessionSketch: {
+            /**
+             * Sport
+             * @enum {string}
+             */
+            sport: "swim" | "bike" | "run" | "strength";
+            /** Kind */
+            kind: string;
+            /** Durationmin */
+            durationMin: number;
+            /** Intensity */
+            intensity: string;
+            /** Milestoneid */
+            milestoneId?: string | null;
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /** Day */
+            day?: string | null;
         };
         /**
          * KeySessionSpec
@@ -730,6 +862,197 @@ export interface components {
             end?: string | null;
         };
         /**
+         * LoadAdjustment
+         * @description A temporary scale on weekly load, e.g. easing back after illness.
+         */
+        LoadAdjustment: {
+            /** Id */
+            id: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Factor */
+            factor: number;
+            /** Reason */
+            reason: string;
+        };
+        /**
+         * LockWorkout
+         * @description Lock an existing workout: fixed date and content from now on.
+         */
+        LockWorkout: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "lock_workout";
+            /** Workoutid */
+            workoutId: string;
+        };
+        /**
+         * Milestone
+         * @description A pinned key week or session that the plan builds toward.
+         *
+         *     `day` is set for a session and None for a whole week. `race_name`
+         *     is set on the milestones code creates for the season's races.
+         */
+        Milestone: {
+            /** Id */
+            id: string;
+            /** Blockid */
+            blockId: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "peak_week" | "key_session" | "test" | "race_sim" | "down_week" | "race" | "custom";
+            /** Title */
+            title: string;
+            /**
+             * Weekstart
+             * Format: date
+             */
+            weekStart: string;
+            /** Day */
+            day?: string | null;
+            /**
+             * @default {
+             *       "practice": []
+             *     }
+             */
+            targets: components["schemas"]["MilestoneTargets"];
+            /** Rationale */
+            rationale: string;
+            /** Racename */
+            raceName?: string | null;
+        };
+        /**
+         * MilestoneChange
+         * @description One milestone change, shown as its own row in the diff menu.
+         *
+         *     Attributes:
+         *         id: Stable id of this row, used to approve it.
+         *         op: What happens to the milestone.
+         *         before: The milestone before, if it existed.
+         *         after: The milestone after, if it still exists.
+         *         reason: Why.
+         *         origin: "request" when it carries out the athlete's request,
+         *             "coach" when the coach suggests it on its own.
+         *         applied: Whether the proposed plan already includes it. Coach
+         *             suggestions are not applied unless approved.
+         *         needs_check: Whether accepting requires approving this row.
+         *         resolves: Violation ids that no longer stand if it is approved.
+         */
+        MilestoneChange: {
+            /** Id */
+            id: string;
+            /**
+             * Op
+             * @enum {string}
+             */
+            op: "add" | "update" | "move" | "delete";
+            before?: components["schemas"]["Milestone"] | null;
+            after?: components["schemas"]["Milestone"] | null;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Origin
+             * @default request
+             * @enum {string}
+             */
+            origin: "request" | "coach";
+            /**
+             * Applied
+             * @default true
+             */
+            applied: boolean;
+            /**
+             * Needscheck
+             * @default false
+             */
+            needsCheck: boolean;
+            /**
+             * Resolves
+             * @default []
+             */
+            resolves: string[];
+        };
+        /**
+         * MilestoneDraft
+         * @description A new milestone. Its block is the one covering its date.
+         */
+        MilestoneDraft: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "peak_week" | "key_session" | "test" | "race_sim" | "down_week" | "race" | "custom";
+            /** Title */
+            title: string;
+            /**
+             * Weekstart
+             * Format: date
+             * @description Any date in the milestone's week.
+             */
+            weekStart: string;
+            /**
+             * Day
+             * @description Set for a single session; omit for a whole week.
+             */
+            day?: string | null;
+            /**
+             * @default {
+             *       "practice": []
+             *     }
+             */
+            targets: components["schemas"]["MilestoneTargets"];
+            /**
+             * Rationale
+             * @description Why it exists and what it proves.
+             */
+            rationale: string;
+        };
+        /**
+         * MilestoneTargets
+         * @description Rough targets. Every field is optional.
+         */
+        MilestoneTargets: {
+            /** Hoursbysport */
+            hoursBySport?: {
+                [key: string]: number;
+            } | null;
+            /** Tss */
+            tss?: number | null;
+            /** Sport */
+            sport?: ("swim" | "bike" | "run" | "strength") | null;
+            /** Durationmin */
+            durationMin?: number | null;
+            /** Distancekm */
+            distanceKm?: number | null;
+            /** Intensity */
+            intensity?: string | null;
+            /**
+             * Practice
+             * @default []
+             */
+            practice: string[];
+        };
+        /**
          * ModifyWorkout
          * @description Change one workout. Absent fields stay as they are.
          */
@@ -762,6 +1085,32 @@ export interface components {
             steps?: (components["schemas"]["IntervalStep"] | components["schemas"]["RepeatStep"])[] | null;
         };
         /**
+         * MoveMilestone
+         * @description Move a milestone to another week (and day).
+         */
+        MoveMilestone: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "move_milestone";
+            /** Milestoneid */
+            milestoneId: string;
+            /**
+             * Weekstart
+             * Format: date
+             * @description Any date in the new week.
+             */
+            weekStart: string;
+            /** Day */
+            day?: string | null;
+        };
+        /**
          * Patch
          * @description An accepted change, with everything needed to audit or undo it.
          */
@@ -776,6 +1125,12 @@ export interface components {
              * Format: date-time
              */
             createdAt: string;
+            /**
+             * Source
+             * @default request
+             * @enum {string}
+             */
+            source: "request" | "weekly_roll" | "profile_change";
             /** Request */
             request: string;
             /**
@@ -783,8 +1138,18 @@ export interface components {
              * @default
              */
             reply: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /**
+             * Milestonechanges
+             * @default []
+             */
+            milestoneChanges: components["schemas"]["MilestoneChange"][];
             /** Operations */
-            operations: (components["schemas"]["InsertBlock"] | components["schemas"]["UpdateBlock"] | components["schemas"]["ResizeBlock"] | components["schemas"]["DeleteBlock"] | components["schemas"]["Shift"] | components["schemas"]["Swap"] | components["schemas"]["InsertWorkout"] | components["schemas"]["DeleteWorkout"] | components["schemas"]["ModifyWorkout"] | components["schemas"]["ReweightOp"] | components["schemas"]["AddEmphasis"] | components["schemas"]["Regenerate"])[];
+            operations: (components["schemas"]["InsertBlock"] | components["schemas"]["UpdateBlock"] | components["schemas"]["ResizeBlock"] | components["schemas"]["DeleteBlock"] | components["schemas"]["Shift"] | components["schemas"]["Swap"] | components["schemas"]["InsertWorkout"] | components["schemas"]["DeleteWorkout"] | components["schemas"]["ModifyWorkout"] | components["schemas"]["ReweightOp"] | components["schemas"]["AddEmphasis"] | components["schemas"]["Regenerate"] | components["schemas"]["AddMilestone"] | components["schemas"]["UpdateMilestone"] | components["schemas"]["MoveMilestone"] | components["schemas"]["DeleteMilestone"] | components["schemas"]["LockWorkout"] | components["schemas"]["UnlockWorkout"] | components["schemas"]["ReportMissed"] | components["schemas"]["SetThresholds"])[];
             /** Violations */
             violations: components["schemas"]["Violation"][];
             /** Rulings */
@@ -837,6 +1202,24 @@ export interface components {
              * @default []
              */
             exceptions: components["schemas"]["AcceptedException"][];
+            /**
+             * Weektargets
+             * @default []
+             */
+            weekTargets: components["schemas"]["WeekTarget"][];
+            /**
+             * Milestones
+             * @default []
+             */
+            milestones: components["schemas"]["Milestone"][];
+            /**
+             * Loadadjustments
+             * @default []
+             */
+            loadAdjustments: components["schemas"]["LoadAdjustment"][];
+            /** Horizonstart */
+            horizonStart?: string | null;
+            thresholds?: components["schemas"]["Thresholds"] | null;
         };
         /**
          * PlanView
@@ -860,6 +1243,30 @@ export interface components {
             canUndo: boolean;
             /** Llmbackend */
             llmBackend: string;
+            /**
+             * Milestones
+             * @default []
+             */
+            milestones: components["schemas"]["Milestone"][];
+            /** Horizonstart */
+            horizonStart?: string | null;
+            /**
+             * Detailweeks
+             * @default 2
+             */
+            detailWeeks: number;
+            /**
+             * Targetweeks
+             * @default 6
+             */
+            targetWeeks: number;
+            /**
+             * Rolldue
+             * @default false
+             */
+            rollDue: boolean;
+            /** Pendingproposalid */
+            pendingProposalId?: string | null;
         };
         /**
          * Proposal
@@ -873,20 +1280,51 @@ export interface components {
              * Format: date-time
              */
             createdAt: string;
+            /**
+             * Source
+             * @default request
+             * @enum {string}
+             */
+            source: "request" | "weekly_roll" | "profile_change";
             /** Request */
             request: string;
             /** Reply */
             reply: string;
             /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /**
              * Operations
              * @default []
              */
-            operations: (components["schemas"]["InsertBlock"] | components["schemas"]["UpdateBlock"] | components["schemas"]["ResizeBlock"] | components["schemas"]["DeleteBlock"] | components["schemas"]["Shift"] | components["schemas"]["Swap"] | components["schemas"]["InsertWorkout"] | components["schemas"]["DeleteWorkout"] | components["schemas"]["ModifyWorkout"] | components["schemas"]["ReweightOp"] | components["schemas"]["AddEmphasis"] | components["schemas"]["Regenerate"])[];
+            operations: (components["schemas"]["InsertBlock"] | components["schemas"]["UpdateBlock"] | components["schemas"]["ResizeBlock"] | components["schemas"]["DeleteBlock"] | components["schemas"]["Shift"] | components["schemas"]["Swap"] | components["schemas"]["InsertWorkout"] | components["schemas"]["DeleteWorkout"] | components["schemas"]["ModifyWorkout"] | components["schemas"]["ReweightOp"] | components["schemas"]["AddEmphasis"] | components["schemas"]["Regenerate"] | components["schemas"]["AddMilestone"] | components["schemas"]["UpdateMilestone"] | components["schemas"]["MoveMilestone"] | components["schemas"]["DeleteMilestone"] | components["schemas"]["LockWorkout"] | components["schemas"]["UnlockWorkout"] | components["schemas"]["ReportMissed"] | components["schemas"]["SetThresholds"])[];
             /**
              * Status
              * @enum {string}
              */
             status: "pending" | "failed" | "answer" | "accepted" | "rejected";
+            /**
+             * Hasfail
+             * @default false
+             */
+            hasFail: boolean;
+            /**
+             * Milestonechanges
+             * @default []
+             */
+            milestoneChanges: components["schemas"]["MilestoneChange"][];
+            /**
+             * Weeks
+             * @default []
+             */
+            weeks: components["schemas"]["WeekDiff"][];
+            /**
+             * Basehash
+             * @default
+             */
+            baseHash: string;
             /**
              * @default {
              *       "added": [],
@@ -1008,6 +1446,49 @@ export interface components {
             times: number;
             /** Steps */
             steps: (components["schemas"]["IntervalStep"] | components["schemas"]["RepeatStep"])[];
+        };
+        /**
+         * ReportMissed
+         * @description Record training the athlete missed, and ease back afterwards.
+         */
+        ReportMissed: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "report_missed";
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /**
+             * Easebackweeks
+             * @description Weeks of reduced load after the missed range.
+             * @default 2
+             */
+            easeBackWeeks: number;
+            /**
+             * Easebackfactor
+             * @description Load in the first week back as a share of normal; later weeks step back up to normal.
+             * @default 0.7
+             */
+            easeBackFactor: number;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
         };
         /**
          * RequestBody
@@ -1150,6 +1631,60 @@ export interface components {
             races: components["schemas"]["Race"][];
         };
         /**
+         * SessionChange
+         * @description One session of an affected week, before and after.
+         */
+        SessionChange: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "added" | "removed" | "changed" | "unchanged";
+            before?: components["schemas"]["Workout"] | null;
+            after?: components["schemas"]["Workout"] | null;
+            /**
+             * What
+             * @default
+             */
+            what: string;
+            /**
+             * Beforesteps
+             * @default []
+             */
+            beforeSteps: components["schemas"]["StepView"][];
+            /**
+             * Aftersteps
+             * @default []
+             */
+            afterSteps: components["schemas"]["StepView"][];
+        };
+        /**
+         * SetThresholds
+         * @description Record new threshold values, e.g. after an FTP test.
+         */
+        SetThresholds: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "set_thresholds";
+            /** Bikeftpw */
+            bikeFtpW?: number | null;
+            /** Runthresholdpacesecpermi */
+            runThresholdPaceSecPerMi?: number | null;
+            /** Runthresholdhr */
+            runThresholdHr?: number | null;
+            /** Maxhr */
+            maxHr?: number | null;
+            /** Swimcsssecper100M */
+            swimCssSecPer100m?: number | null;
+        };
+        /**
          * Shift
          * @description Move all workouts in a date range by N days.
          */
@@ -1268,6 +1803,24 @@ export interface components {
             swimCssSecPer100m: number;
         };
         /**
+         * UnlockWorkout
+         * @description Unlock a workout. Only when the athlete asks for it.
+         */
+        UnlockWorkout: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "unlock_workout";
+            /** Workoutid */
+            workoutId: string;
+        };
+        /**
          * UpdateBlock
          * @description Change a block's attributes or rationale.
          */
@@ -1291,6 +1844,32 @@ export interface components {
              * @default true
              */
             regenerate: boolean;
+        };
+        /**
+         * UpdateMilestone
+         * @description Change a milestone's targets or words. Absent means unchanged.
+         */
+        UpdateMilestone: {
+            /**
+             * Rationale
+             * @description One or two sentences: why this operation.
+             */
+            rationale: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            op: "update_milestone";
+            /** Milestoneid */
+            milestoneId: string;
+            /** Title */
+            title?: string | null;
+            /** Kind */
+            kind?: ("peak_week" | "key_session" | "test" | "race_sim" | "down_week" | "race" | "custom") | null;
+            /** @description Only the fields to change; the rest are kept. */
+            targets?: components["schemas"]["MilestoneTargets"] | null;
+            /** Milestonerationale */
+            milestoneRationale?: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -1342,6 +1921,72 @@ export interface components {
             excess: number;
             /** Message */
             message: string;
+        };
+        /**
+         * WeekDiff
+         * @description One affected week: sessions (tier 1) or targets (tier 2).
+         */
+        WeekDiff: {
+            /**
+             * Weekstart
+             * Format: date
+             */
+            weekStart: string;
+            /** Tier */
+            tier: number;
+            /** Blockname */
+            blockName?: string | null;
+            /**
+             * Sessions
+             * @default []
+             */
+            sessions: components["schemas"]["SessionChange"][];
+            targetBefore?: components["schemas"]["WeekTarget"] | null;
+            targetAfter?: components["schemas"]["WeekTarget"] | null;
+            totalsBefore: components["schemas"]["WeekTotals"];
+            totalsAfter: components["schemas"]["WeekTotals"];
+        };
+        /**
+         * WeekTarget
+         * @description Tier 2: what a week must add up to, not its sessions.
+         */
+        WeekTarget: {
+            /**
+             * Weekstart
+             * Format: date
+             */
+            weekStart: string;
+            /** Blockid */
+            blockId: string;
+            /**
+             * Weektype
+             * @enum {string}
+             */
+            weekType: "load" | "down" | "test" | "peak" | "race" | "taper";
+            /** Hoursbysport */
+            hoursBySport: {
+                [key: string]: number;
+            };
+            /** Tsstarget */
+            tssTarget: number;
+            /** Keysessions */
+            keySessions: components["schemas"]["KeySessionSketch"][];
+            /** Rationale */
+            rationale: string;
+        };
+        /**
+         * WeekTotals
+         * @description Hours per sport and TSS for one week.
+         */
+        WeekTotals: {
+            /** Hours */
+            hours: {
+                [key: string]: number;
+            };
+            /** Totalhours */
+            totalHours: number;
+            /** Tss */
+            tss: number;
         };
         /**
          * WeekTss
@@ -1401,6 +2046,19 @@ export interface components {
              * @default false
              */
             isCurrent: boolean;
+            /**
+             * Tier
+             * @default 1
+             */
+            tier: number;
+            /** Weektype */
+            weekType?: ("load" | "down" | "test" | "peak" | "race" | "taper") | null;
+            target?: components["schemas"]["WeekTarget"] | null;
+            /**
+             * Milestones
+             * @default []
+             */
+            milestones: components["schemas"]["Milestone"][];
         };
         /**
          * Workout
@@ -1459,6 +2117,18 @@ export interface components {
             libraryId?: string | null;
             /** Flexstep */
             flexStep?: number | null;
+            /**
+             * Locked
+             * @default false
+             */
+            locked: boolean;
+            /** Milestoneid */
+            milestoneId?: string | null;
+            /**
+             * Missed
+             * @default false
+             */
+            missed: boolean;
         };
         /**
          * WorkoutBrief
@@ -1526,6 +2196,18 @@ export interface components {
              * @enum {string}
              */
             intensity: "easy" | "moderate" | "hard";
+            /**
+             * Locked
+             * @default false
+             */
+            locked: boolean;
+            /**
+             * Missed
+             * @default false
+             */
+            missed: boolean;
+            /** Milestoneid */
+            milestoneId?: string | null;
         };
         /**
          * WorkoutDetail
@@ -1612,6 +2294,57 @@ export interface operations {
                 "application/json": components["schemas"]["RequestBody"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rollNow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+        };
+    };
+    getProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                proposal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

@@ -299,6 +299,35 @@ def _to_tiers(
     return current, sessions, slots, target_weeks, promoted
 
 
+def _moved_targets(
+    before: plan.Plan,
+    current: plan.Plan,
+    mondays: list[datetime.date],
+    rules: profile.RuleConfig,
+    deps: Deps,
+) -> list[datetime.date]:
+    """Narrows the weeks to rebuild to those whose numbers moved.
+
+    A week keeps its target, words included, when code would draft the
+    same week before and after the change. This keeps unrelated weeks
+    out of the diff and out of the sketch step.
+    """
+    have = [m for m in mondays if before.target_for(m) is not None]
+    if not have:
+        return mondays
+    old = targets_step.draft(before, have, _context(before, rules, deps))
+    new = targets_step.draft(current, have, _context(current, rules, deps))
+
+    def facts(drafts: list[plan.WeekTarget]) -> dict[datetime.date, str]:
+        return {
+            d.week_start: d.model_dump_json(exclude={"block_id"})
+            for d in drafts
+        }
+
+    was, now = facts(old), facts(new)
+    return [m for m in mondays if m not in was or was[m] != now.get(m)]
+
+
 def _reasons(ops: list[operations.Operation]) -> dict[str, str]:
     """Maps milestone ids to the rationale of the operation on them."""
     out = {}
@@ -356,7 +385,7 @@ def _develop(
     scalable = new_ids - explicit
     current = fit_step.fit(current, scalable, ctx, promoted).normalized()
 
-    mondays = sorted(target_weeks)
+    mondays = _moved_targets(before, current, sorted(target_weeks), rules, deps)
     if mondays:
         written = targets_step.build(text, current, mondays, ctx, deps.backend)
         current = targets_step.without_targets(current, mondays)
@@ -415,7 +444,7 @@ def _develop(
             "has_fail": bool(failed),
             "diff": difference,
             "weeks": diff_step.week_diffs(
-                before, current, deps.athlete, anchor, hz
+                before, current, deps.athlete, anchor, hz, today
             ),
             "milestone_changes": diff_step.milestone_changes(
                 before,

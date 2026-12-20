@@ -13,6 +13,15 @@ export type Violation = Schemas["Violation"];
 export type Ruling = Schemas["Ruling"];
 export type WorkoutBrief = Schemas["WorkoutBrief"];
 export type Sport = Schemas["WorkoutChip"]["sport"];
+export type Workout = Schemas["Workout"];
+export type WeekDiff = Schemas["WeekDiff"];
+export type SessionChange = Schemas["SessionChange"];
+export type MilestoneChange = Schemas["MilestoneChange"];
+export type Milestone = Schemas["Milestone"];
+export type WeekTarget = Schemas["WeekTarget"];
+export type WeekTotals = Schemas["WeekTotals"];
+export type KeySessionSketch = Schemas["KeySessionSketch"];
+export type StepView = Schemas["StepView"];
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
@@ -39,8 +48,10 @@ export const api = {
   plan: () => call<PlanView>("/api/plan"),
   workout: (id: string) => call<WorkoutDetail>(`/api/workouts/${id}`),
   request: (text: string) => post<Proposal>("/api/requests", { text }),
-  accept: (id: string, overrideReason = "") =>
-    post<Proposal>(`/api/proposals/${id}/accept`, { overrideReason }),
+  roll: () => post<Proposal>("/api/roll"),
+  proposal: (id: string) => call<Proposal>(`/api/proposals/${id}`),
+  accept: (id: string, overrideReason = "", approvedMilestoneChanges: string[] = []) =>
+    post<Proposal>(`/api/proposals/${id}/accept`, { overrideReason, approvedMilestoneChanges }),
   reject: (id: string) => post<Proposal>(`/api/proposals/${id}/reject`),
   undo: () => post<PlanView>("/api/undo"),
   reset: (seed: boolean) => post<PlanView>("/api/reset", { seed }),

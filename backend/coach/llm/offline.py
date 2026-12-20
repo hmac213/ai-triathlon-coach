@@ -233,6 +233,17 @@ def _rule(
                     "for now. That is the hip-protecting rule doing its "
                     "job.",
                 )
+        if violation.value < violation.limit and _at_ramp_limit(
+            after, monday, data
+        ):
+            return ruling(
+                "EXCEPTION",
+                f"This week already raises fitness about as fast as the "
+                f"limit of {data.rules.ctl_ramp_max_per_week:g} CTL per "
+                f"week allows, so {sport} hours sit under the usual "
+                "range. More hours here would trade one rule for a "
+                "riskier one.",
+            )
         neutral = ops_common.neutral_emphasis(data.athlete)
         if block is not None and sport in neutral and neutral[sport] > 0:
             weight = block.sport_emphasis.get(sport, 0.0) / neutral[sport]
@@ -266,6 +277,15 @@ def _rule(
         f"{violation.message} Nothing in the request or the block design "
         "justifies it.",
     )
+
+
+def _at_ramp_limit(
+    after: plan.Plan, monday: datetime.date, data: base.CriticInput
+) -> bool:
+    """Returns whether a week's CTL ramp is within 1 of the limit."""
+    week = fitness.plan_totals(after, data.athlete).get(monday)
+    ramp = (week.ctl_ramp if week else None) or 0.0
+    return ramp >= data.rules.ctl_ramp_max_per_week - 1.0
 
 
 def _run_cap(

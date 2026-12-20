@@ -136,11 +136,19 @@ def _load_weeks(
 def _last_load(
     current: plan.Plan, state: _State, monday: datetime.date
 ) -> float | None:
-    """Returns the TSS of the nearest load week in the 6 weeks before."""
+    """Returns the TSS of the nearest load week in the 6 weeks before.
+
+    A load week with missed workouts is no reference: None is returned
+    and the week is sized from its own layout instead.
+    """
     for back in range(1, 7):
         week = dates.add_days(monday, -7 * back)
         tss = state.tss.get(week, 0.0)
-        if tss > 0 and blocks.pattern_on(current, week)[1] == "load":
+        if blocks.pattern_on(current, week)[1] != "load":
+            continue
+        if horizon.disrupted(current, week):
+            return None
+        if tss > 0:
             return tss
     return None
 
@@ -355,16 +363,21 @@ def drafts(
         elif pattern == "down":
             if last_load:
                 tss = last_load * _DOWN_SHARE
-            note = "Down week at about 65% of the last load week."
+                note = "Down week at about 65% of the last load week."
+            else:
+                note = "Down week."
         elif pattern == "load" and goal is not None:
             base = last_load or natural
             left = _load_weeks(current, monday, goal[0].week_start)
             tss = base + (goal[1] - base) / left
-            tss *= horizon.load_factor(current, monday)
             note = (
                 f"One step from {base:.0f} TSS toward {goal[0].title} "
                 f"({goal[1]:.0f} TSS, {left} load week(s) away)."
             )
+        ease = horizon.load_factor(current, monday)
+        if ease < 1.0 and not on_milestone and pattern != "race":
+            tss *= ease
+            note += f" Eased to {ease:.0%} while you come back."
         factor = tss / natural if natural > 0 else 1.0
         factor = min(_SCALE[1], max(_SCALE[0], factor))
         for name in _ENDURANCE:

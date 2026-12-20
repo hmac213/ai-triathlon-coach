@@ -87,7 +87,9 @@ def test_calendar_flags_milestones(client):
 def test_lock_shows_on_the_calendar_in_a_target_week(client):
     _season(client)
     made = client.post("/api/requests", json={"text": LOCK}).json()
-    assert [w["tier"] for w in made["weeks"]] == [2]
+    # Its own week, and the target weeks after it that build on it.
+    assert made["weeks"][0]["weekStart"] == "2027-01-18"
+    assert {w["tier"] for w in made["weeks"]} == {2}
     client.post(f"/api/proposals/{made['id']}/accept", json={})
     week = _weeks(client.get("/api/plan").json())["2027-01-18"]
     chips = [c for d in week["days"] for c in d["workouts"]]

@@ -306,7 +306,10 @@ def find_violations(
                     )
                 )
         if pattern == "load":
-            last_load_tss = week.tss
+            # A load week with missed days is no reference for the
+            # down week after it.
+            missed_days = horizon.disrupted(current, monday)
+            last_load_tss = None if missed_days else week.tss
 
         counts = {d: len(by_day.get(d, [])) for d in days}
         most = max(counts.values())

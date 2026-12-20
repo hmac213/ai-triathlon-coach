@@ -131,6 +131,8 @@ def fit(
                 if updated == current:
                     break
                 current = updated
+            if pattern == "load":
+                current = _hold_ramp(current, monday, new_ids, ctx)
             continue
         sunday = dates.add_days(monday, 6)
         full = block.start <= monday and block.end >= sunday
@@ -168,6 +170,32 @@ def fit(
     for monday in mondays:
         if monday in targets:
             current = _trim_run(current, monday, new_ids, ctx)
+    return current
+
+
+def _hold_ramp(
+    current: plan.Plan,
+    monday: datetime.date,
+    new_ids: set[str],
+    ctx: ops_common.OpContext,
+) -> plan.Plan:
+    """Trims a week written from a target back under the CTL ramp limit.
+
+    Landing a few TSS over the target can be enough to break the ramp
+    rule; the ramp rule wins over the target and the hour floors.
+    """
+    limit = ctx.rules.ctl_ramp_max_per_week - _RAMP_MARGIN
+    for _ in range(4):
+        totals = fitness.weekly_totals(current.workouts, ctx.athlete)
+        week = totals[monday]
+        ramp = week.ctl_ramp or 0.0
+        if ramp <= limit:
+            break
+        aim = week.tss - 7.0 * (ramp - limit) / fitness.week_gain()
+        updated = _scale_week(current, monday, aim, {}, new_ids, ctx)
+        if updated == current:
+            break
+        current = updated
     return current
 
 
@@ -264,6 +292,8 @@ def _previous_load_tss(
     while week in totals and totals[week].tss > 0:
         _, pattern = blocks.pattern_on(current, week)
         if pattern == "load":
+            if horizon.disrupted(current, week):
+                return None
             return totals[week].tss
         week = dates.add_days(week, -7)
     return None

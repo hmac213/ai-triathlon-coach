@@ -149,11 +149,9 @@ def _session_changes(
     new: list[plan.Workout],
     athlete_before: profile.AthleteProfile,
     athlete_after: profile.AthleteProfile,
-    upcoming: bool,
+    start: datetime.date,
 ) -> list[proposal.SessionChange]:
-    retargeted = (
-        upcoming and athlete_before.thresholds != athlete_after.thresholds
-    )
+    retargeted = athlete_before.thresholds != athlete_after.thresholds
     before = {w.id: w for w in old}
     after = {w.id: w for w in new}
     out = []
@@ -163,7 +161,8 @@ def _session_changes(
             out.append(proposal.SessionChange(status="added", after=workout))
             continue
         what = _what_changed(prior, workout)
-        if not what and retargeted and not workout.missed:
+        upcoming = workout.date >= start and not workout.missed
+        if not what and retargeted and upcoming:
             shown = render.step_views(prior.steps, prior, athlete_before)
             now = render.step_views(workout.steps, workout, athlete_after)
             if shown != now:
@@ -207,6 +206,7 @@ def week_diffs(
     athlete: profile.AthleteProfile,
     anchor: datetime.date,
     hz: horizon.Horizon,
+    today: datetime.date | None = None,
 ) -> list[proposal.WeekDiff]:
     """Builds the diff menu's calendar preview: affected weeks only.
 
@@ -221,6 +221,8 @@ def week_diffs(
         athlete: The profile, for the seed fitness and display units.
         anchor: The proposed plan's horizon start.
         hz: Tier boundaries.
+        today: The date of the proposal. New thresholds show as a
+            change only on sessions from this date on.
 
     Returns:
         One entry per affected week, in date order.
@@ -245,7 +247,7 @@ def week_diffs(
             new.get(monday, []),
             athlete_before,
             athlete_after,
-            monday >= anchor,
+            today or anchor,
         )
         target_before = targets_old.get(monday)
         target_after = targets_new.get(monday)

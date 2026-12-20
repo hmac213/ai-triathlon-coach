@@ -190,3 +190,39 @@ def test_summary_is_clipped_to_three_sentences():
     text = "One. Two! Three? Four. Five."
     assert runner.clip_sentences(text) == "One. Two! Three?"
     assert runner.clip_sentences("Short") == "Short"
+
+
+def test_a_season_of_weekly_rolls_never_fails(season_state, tiered):
+    state, day = season_state, D(2027, 1, 10)
+    rolls = 0
+    while True:
+        made = runner.run_roll(state, tiered, day)
+        if made.status == "answer":
+            break
+        assert made.status == "pending", (day, made.rulings)
+        assert all(w.week_start >= state.plan.horizon_start for w in made.weeks)
+        state, _ = runner.accept(state, made, deps=tiered)
+        day = dates.add_days(day, 7)
+        rolls += 1
+    assert rolls == 40 and "Oct 17" in made.reply
+    # Every week of every block ended up with sessions.
+    final = state.plan
+    for monday in dates.mondays_between(ANCHOR, D(2027, 10, 11)):
+        assert _week(final, monday), monday
+    assert final.milestones == season_state.plan.milestones
+
+
+def test_rolls_after_illness_stay_inside_the_rules(season_state, tiered):
+    made = runner.run_request(SICK, season_state, tiered, D(2027, 1, 14))
+    ticks = frozenset(c.id for c in made.milestone_changes)
+    state, _ = runner.accept(season_state, made, "", ticks, tiered)
+    eased = state.plan.target_for(D(2027, 1, 18))
+    assert "Eased" in eased.rationale
+    # A week of missed days is not what the down week is sized from.
+    assert eased.tss_target > 400
+    day = D(2027, 1, 17)
+    for _ in range(4):
+        rolled = runner.run_roll(state, tiered, day)
+        assert rolled.status == "pending", (day, rolled.rulings)
+        state, _ = runner.accept(state, rolled, deps=tiered)
+        day = dates.add_days(day, 7)

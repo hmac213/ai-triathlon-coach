@@ -3,13 +3,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type PlanView, type Proposal, type WorkoutDetail } from "@/api/client";
 import { Calendar } from "@/components/Calendar";
-import { DiffPanel } from "@/components/DiffPanel";
+import { DiffMenu } from "@/components/DiffMenu";
+import { InfoPanel, type Info } from "@/components/InfoPanel";
 import { WorkoutPanel } from "@/components/WorkoutPanel";
 
 export default function Page() {
   const [plan, setPlan] = useState<PlanView | null>(null);
   const [detail, setDetail] = useState<WorkoutDetail | null>(null);
+  const [info, setInfo] = useState<Info | null>(null);
   const [proposal, setProposal] = useState<Proposal | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,38 +35,60 @@ export default function Page() {
     void run(reload);
   }, [run, reload]);
 
+  const show = (made: Proposal) => {
+    setProposal(made);
+    setDetail(null);
+    setInfo(null);
+    setNotice(null);
+  };
+
   const select = (id: string) =>
     run(async () => {
       setDetail(await api.workout(id));
+      setInfo(null);
     });
 
   const submit = () =>
     run(async () => {
-      const made = await api.request(text.trim());
-      setProposal(made);
-      setDetail(null);
+      show(await api.request(text.trim()));
       setText("");
+      await reload();
     });
 
-  const accept = (overrideReason?: string) =>
+  const roll = () =>
+    run(async () => {
+      show(await api.roll());
+      await reload();
+    });
+
+  const review = () =>
+    run(async () => {
+      if (plan?.pendingProposalId) show(await api.proposal(plan.pendingProposalId));
+    });
+
+  const accept = (overrideReason: string, approved: string[]) =>
     run(async () => {
       if (!proposal) return;
-      setProposal(await api.accept(proposal.id, overrideReason));
-      setDetail(null);
+      const done = await api.accept(proposal.id, overrideReason, approved);
+      setProposal(null);
+      setNotice(`Accepted: ${done.summary || done.request}`);
       await reload();
     });
 
   const reject = () =>
     run(async () => {
       if (!proposal) return;
-      setProposal(await api.reject(proposal.id));
+      await api.reject(proposal.id);
+      setProposal(null);
+      setNotice("Rejected. The plan is unchanged.");
+      await reload();
     });
 
   const undo = () =>
     run(async () => {
       setPlan(await api.undo());
       setDetail(null);
-      setProposal(null);
+      setNotice("Undid the last accepted change.");
     });
 
   const reset = (seed: boolean) =>
@@ -72,7 +97,8 @@ export default function Page() {
       if (!window.confirm(`${what} and erase the edit history?`)) return;
       setPlan(await api.reset(seed));
       setDetail(null);
-      setProposal(null);
+      setInfo(null);
+      setNotice(null);
     });
 
   if (!plan) {
@@ -93,24 +119,44 @@ export default function Page() {
         <span className={`backend backend-${plan.llmBackend}`} title="Which LLM backend the API is using">
           LLM: {plan.llmBackend}
         </span>
+        {plan.pendingProposalId && !proposal && (
+          <button className="attention" disabled={busy} onClick={review}>Review pending proposal</button>
+        )}
+        <button
+          className={plan.rollDue ? "attention" : ""}
+          disabled={busy || plan.blocks.length === 0}
+          onClick={roll}
+          title="Move the plan forward one week: write the next week's sessions from its target and add a target at the far end."
+        >
+          Roll now{plan.rollDue ? " · due" : ""}
+        </button>
         <button disabled={busy || !plan.canUndo} onClick={undo}>Undo last change</button>
         <button disabled={busy} onClick={() => reset(true)}>Load seed plan</button>
         <button disabled={busy} onClick={() => reset(false)}>Clear</button>
       </header>
 
       <div className="body">
-        <Calendar plan={plan} selectedId={detail?.workout.id ?? null} onSelect={select} />
+        <Calendar
+          plan={plan}
+          selectedId={detail?.workout.id ?? null}
+          onSelect={select}
+          onInfo={(next) => {
+            setInfo(next);
+            setDetail(null);
+          }}
+        />
         <aside>
           {detail ? (
             <WorkoutPanel detail={detail} onClose={() => setDetail(null)} />
-          ) : proposal ? (
-            <DiffPanel proposal={proposal} busy={busy} onAccept={accept} onReject={reject} onClose={() => setProposal(null)} />
+          ) : info ? (
+            <InfoPanel info={info} onClose={() => setInfo(null)} />
           ) : (
             <section className="panel empty">
               <h2>Nothing selected</h2>
-              <p>Click a workout to see its purpose, description and intervals.</p>
-              <p>Or ask the coach for a change below. Every request comes back as a proposed diff with the coach's concerns; you accept, reject, or override.</p>
-              <p className="muted small">Try: “Jan 4–Feb 14 is a 6-week VO2 block. Week 1 is a test week. Front-load bike VO2 in week 2.”</p>
+              <p>Click a workout to see its purpose, description and intervals. Click a ⚑ milestone or a dashed sketch to see what it is for.</p>
+              <p>Sessions are written for the next two weeks. The four weeks after that show week targets with sketched key sessions; later weeks show only blocks and milestones.</p>
+              <p>Ask the coach for a change below. Every change, including the weekly roll, comes back as one proposal to accept or reject.</p>
+              <p className="muted small">Try: “Lock a 100-mile ride with my dad on Sat May 1.” or “I was sick and missed the last 10 days.”</p>
             </section>
           )}
         </aside>
@@ -123,12 +169,13 @@ export default function Page() {
           if (text.trim() && !busy) void submit();
         }}
       >
-        {error && <div className="error" role="alert">{error}</div>}
+        {error && !proposal && <div className="error" role="alert">{error}</div>}
+        {notice && !error && <div className="notice" role="status">{notice}</div>}
         <div className="request-row">
           <input
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Ask the coach: add a block, reshuffle a week, change emphasis, or ask it to choose…"
+            placeholder="Ask the coach: add a block, lock a session, move a milestone, report missed days, or ask a question…"
             disabled={busy}
             aria-label="Request"
           />
@@ -137,6 +184,21 @@ export default function Page() {
           </button>
         </div>
       </form>
+
+      {proposal && (
+        <DiffMenu
+          key={proposal.id}
+          proposal={proposal}
+          busy={busy}
+          error={error}
+          onAccept={accept}
+          onReject={reject}
+          onClose={() => {
+            setProposal(null);
+            setError(null);
+          }}
+        />
+      )}
     </main>
   );
 }

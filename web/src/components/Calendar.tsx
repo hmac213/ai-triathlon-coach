@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { PlanView, WeekView } from "@/api/client";
 import { minutes, parseDate } from "./format";
+import type { Info } from "./InfoPanel";
 
 const BLOCK_COLORS = ["#2563eb", "#b45309", "#0f766e", "#7c3aed", "#be123c", "#4d7c0f"];
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -11,10 +12,11 @@ type Props = {
   plan: PlanView;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  onInfo: (info: Info) => void;
 };
 
 function Totals({ week }: { week: WeekView }) {
-  if (week.tss === 0) return <div className="totals muted">-</div>;
+  if (week.tier === 3 || week.tss === 0) return <div className="totals muted">-</div>;
   const hours = week.hours;
   return (
     <div className="totals">
@@ -26,7 +28,9 @@ function Totals({ week }: { week: WeekView }) {
       </div>
       <div>
         <b>{week.totalHours.toFixed(1)} h</b> · TSS <b>{week.tss}</b>
+        {week.target && <span className="target-mark" title={week.target.rationale}> target</span>}
       </div>
+      {week.target && <div className="muted">{week.weekType} week</div>}
       <div className="muted">
         CTL {week.ctl ?? "-"}
         {week.ctlRamp != null && (
@@ -38,7 +42,7 @@ function Totals({ week }: { week: WeekView }) {
   );
 }
 
-export function Calendar({ plan, selectedId, onSelect }: Props) {
+export function Calendar({ plan, selectedId, onSelect, onInfo }: Props) {
   const currentRow = useRef<HTMLDivElement | null>(null);
   const scrolled = useRef(false);
 
@@ -65,10 +69,11 @@ export function Calendar({ plan, selectedId, onSelect }: Props) {
       </div>
       {plan.weeks.map((week) => {
         const color = week.blockId ? colorOf.get(week.blockId) : undefined;
+        const flags = (week.milestones ?? []).filter((milestone) => !milestone.raceName);
         return (
           <div
             key={week.weekStart}
-            className={`week${week.isCurrent ? " current" : ""}`}
+            className={`week tier${week.tier ?? 1}${week.isCurrent ? " current" : ""}`}
             ref={week.isCurrent ? currentRow : undefined}
           >
             <div
@@ -83,6 +88,11 @@ export function Calendar({ plan, selectedId, onSelect }: Props) {
                   </div>
                 </>
               )}
+              {flags.map((milestone) => (
+                <button key={milestone.id} className="flag" onClick={() => onInfo({ kind: "milestone", milestone })} title={milestone.rationale}>
+                  ⚑ {milestone.title}
+                </button>
+              ))}
             </div>
             {week.days.map((day) => {
               const date = parseDate(day.date);
@@ -99,18 +109,37 @@ export function Calendar({ plan, selectedId, onSelect }: Props) {
                       <b>{race.priority}</b> {race.name}
                     </div>
                   ))}
+                  {(day.milestones ?? [])
+                    .filter((milestone) => !milestone.raceName)
+                    .map((milestone) => (
+                      <button key={milestone.id} className="flag" onClick={() => onInfo({ kind: "milestone", milestone })} title={milestone.rationale}>
+                        ⚑ {milestone.title}
+                      </button>
+                    ))}
                   {day.workouts.map((workout) => (
                     <button
                       key={workout.id}
-                      className={`chip ${workout.sport}${workout.id === selectedId ? " selected" : ""}${workout.intensity === "hard" ? " hard" : ""}`}
+                      className={`chip ${workout.sport}${workout.id === selectedId ? " selected" : ""}${workout.intensity === "hard" ? " hard" : ""}${workout.missed ? " missed" : ""}`}
                       onClick={() => onSelect(workout.id)}
-                      title={`${workout.title} · TSS ${Math.round(workout.estTss)}`}
+                      title={`${workout.title} · TSS ${Math.round(workout.estTss)}${workout.locked ? " · locked" : ""}${workout.missed ? " · missed" : ""}`}
                     >
                       <span className="chip-title">
+                        {workout.locked && <span aria-label="Locked">🔒 </span>}
                         {workout.isKeySession && <span className="key" aria-label="Key session">★ </span>}
                         {workout.title}
                       </span>
                       <span className="chip-min">{minutes(workout.estDurationMin)}</span>
+                    </button>
+                  ))}
+                  {(day.sketches ?? []).map((sketch, i) => (
+                    <button
+                      key={i}
+                      className={`chip sketch ${sketch.sport}`}
+                      onClick={() => onInfo({ kind: "sketch", sketch, week })}
+                      title={`Sketch: ${sketch.intensity}. Written in full when this week is two weeks out.`}
+                    >
+                      <span className="chip-title">{sketch.title || sketch.kind}</span>
+                      <span className="chip-min">{minutes(sketch.durationMin)}</span>
                     </button>
                   ))}
                 </div>

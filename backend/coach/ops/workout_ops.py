@@ -7,6 +7,9 @@ from coach.load import stress
 from coach.models import operations, plan, proposal
 from coach.ops import common
 
+# Weeks of targets a new session can affect, its own week included.
+_TARGET_REACH = 8
+
 
 def shift(
     current: plan.Plan, op: operations.Shift, ctx: common.OpContext
@@ -132,11 +135,14 @@ def insert_workout(
 
 
 def _week_targets(day: datetime.date) -> tuple[common.DirtyRange, ...]:
-    """Marks the week target around a new session for rebuilding."""
+    """Marks week targets from a new session's week on for rebuilding.
+
+    The week itself has to fit around the session, and the weeks after
+    it build on what it adds.
+    """
     monday = dates.monday_of(day)
-    return (
-        common.DirtyRange(monday, dates.add_days(monday, 6), scope="targets"),
-    )
+    end = dates.add_days(monday, 7 * _TARGET_REACH - 1)
+    return (common.DirtyRange(monday, end, scope="targets"),)
 
 
 def delete_workout(

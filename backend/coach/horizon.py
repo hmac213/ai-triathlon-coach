@@ -130,6 +130,18 @@ def load_factor(current: plan.Plan, monday: datetime.date) -> float:
     return factor
 
 
+def disrupted(current: plan.Plan, monday: datetime.date) -> bool:
+    """Returns whether a week has missed workouts.
+
+    Such a week says nothing about normal load, so it is not used as
+    the reference for the weeks after it.
+    """
+    sunday = dates.add_days(monday, 6)
+    return any(
+        w.missed and monday <= w.date <= sunday for w in current.workouts
+    )
+
+
 def _sketch(workout: plan.Workout) -> plan.KeySessionSketch:
     return plan.KeySessionSketch(
         sport=workout.sport,
